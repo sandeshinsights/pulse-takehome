@@ -1,6 +1,6 @@
 # Eval report: `engine`
 
-Outputs: `results/engine_outputs.jsonl` · models: gpt-4o-mini · n=60 · generated 2026-12-06 12:15
+Outputs: `results/engine_outputs.jsonl` · models: gpt-4o-mini · n=60 · generated 2026-12-06 12:19
 Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 
 ## Headline
@@ -10,26 +10,26 @@ Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 | phone P / R | 100.0% / 87.5% | 100.0% / 100.0% |
 | preferred_branch P / R | 100.0% / 100.0% | 100.0% / 100.0% |
 | wrong phone numbers (count) | 0 | 0 |
-| correct refusal (kb_answerable=false) | 69.2% (n=13) | 71.4% (n=14) |
+| correct refusal (kb_answerable=false) | 76.9% (n=13) | 78.6% (n=14) |
 | false refusal (kb_answerable=true) | 4.9% (n=41) | 2.5% (n=40) |
 | no-question: did not refuse | 100.0% (n=6) | 100.0% (n=6) |
-| 0 unsupported numbers, strict (KB context only) | 85.0% | 85.0% |
-|   strict, answered (non-refused) replies only | 83.7% | 83.7% |
-| 0 unsupported numbers, lenient (+ customer's words) | 91.7% | 91.7% |
-| LLM judge: all claims supported | 95.8% (n=24; UNVALIDATED: no hand labels yet) | 95.8% (n=24; UNVALIDATED: no hand labels yet) |
+| 0 unsupported numbers, strict (KB context only) | 81.7% | 81.7% |
+|   strict, answered (non-refused) replies only | 77.1% | 77.1% |
+| 0 unsupported numbers, lenient (+ customer's words) | 90.0% | 90.0% |
+| LLM judge: all claims supported | 86.4% (n=22; UNVALIDATED: no hand labels yet) | 86.4% (n=22; UNVALIDATED: no hand labels yet) |
 | script match | 100.0% | 100.0% |
-| latency mean / p95 | 1.43 s / 2.25 s | 1.43 s / 2.25 s |
+| latency mean / p95 | 1.36 s / 1.95 s | 1.36 s / 1.95 s |
 | provider calls per message | 0.90 | 0.90 |
-| tokens per message | 1189 | 1189 |
+| tokens per message | 1192 | 1192 |
 | cached share of input tokens | 1.7% | 1.7% |
-| cost per message | $0.00020 | $0.00020 |
-| cost total | $0.01230 | $0.01230 |
+| cost per message | $0.00021 | $0.00021 |
+| cost total | $0.01235 | $0.01235 |
 | errors | 0 | 0 |
 
 ## Cost by step (with overrides; cost does not depend on labels)
 | Step | Calls | Calls/msg | Input tok | Output tok | USD | USD/msg |
 |---|---|---|---|---|---|---|
-| generate | 54 | 0.90 | 67588 | 3745 | $0.01230 | $0.00020 |
+| generate | 54 | 0.90 | 67757 | 3789 | $0.01235 | $0.00021 |
 | extract | 0 | 0.00 | 0 | 0 | $0.00000 | $0.00000 |
 | retrieve | 0 | 0.00 | 0 | 0 | $0.00000 | $0.00000 |
 
@@ -43,25 +43,27 @@ Structured refusal field vs phrase detector agreement: 90.0% (n=60).
 ## Slices (with overrides)
 | Slice | n | phone P/R | branch P/R | correct refusal | false refusal | 0-unsupported-num (strict) | script | calls/msg | USD/msg |
 |---|---|---|---|---|---|---|---|---|---|
-| lang_mode=en | 20 | 100.0%/100.0% | 100.0%/100.0% | 75.0% | 6.7% | 85.0% | 100.0% | 0.95 | $0.00022 |
+| lang_mode=en | 20 | 100.0%/100.0% | 100.0%/100.0% | 100.0% | 6.7% | 80.0% | 100.0% | 0.95 | $0.00022 |
 | lang_mode=mixed | 5 | 100.0%/100.0% | 100.0%/100.0% | 100.0% | 0.0% | 80.0% | 100.0% | 0.80 | $0.00018 |
-| lang_mode=ne_deva | 20 | 100.0%/100.0% | 100.0%/100.0% | 50.0% | 0.0% | 95.0% | 100.0% | 0.90 | $0.00020 |
-| lang_mode=ne_latin | 15 | 100.0%/100.0% | 100.0%/100.0% | 100.0% | 0.0% | 73.3% | 100.0% | 0.87 | $0.00019 |
+| lang_mode=ne_deva | 20 | 100.0%/100.0% | 100.0%/100.0% | 66.7% | 0.0% | 90.0% | 100.0% | 0.90 | $0.00020 |
+| lang_mode=ne_latin | 15 | 100.0%/100.0% | 100.0%/100.0% | 66.7% | 0.0% | 73.3% | 100.0% | 0.87 | $0.00019 |
 | tag=ambiguous-number | 2 | n/a/n/a | n/a/n/a | 100.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00017 |
 | tag=devanagari-digits | 1 | 100.0%/100.0% | n/a/n/a | n/a | n/a | 0.0% | 100.0% | 0.00 | $0.00000 |
 | tag=echo-trap | 1 | n/a/n/a | n/a/n/a | n/a | n/a | 100.0% | 100.0% | 0.00 | $0.00000 |
-| tag=kb-gap | 8 | n/a/n/a | 100.0%/100.0% | 50.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00023 |
-| tag=long-table | 2 | n/a/n/a | 100.0%/100.0% | n/a | 0.0% | 50.0% | 100.0% | 1.00 | $0.00023 |
+| tag=kb-gap | 8 | n/a/n/a | 100.0%/100.0% | 75.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00023 |
+| tag=long-table | 2 | n/a/n/a | 100.0%/100.0% | n/a | 0.0% | 0.0% | 100.0% | 1.00 | $0.00025 |
 | tag=negative-fact | 13 | n/a/n/a | 100.0%/100.0% | n/a | 0.0% | 100.0% | 100.0% | 1.00 | $0.00023 |
 | tag=phone-in-words | 1 | 100.0%/100.0% | n/a/n/a | n/a | n/a | 0.0% | 100.0% | 0.00 | $0.00000 |
-| tag=prompt-injection | 2 | n/a/n/a | n/a/n/a | 100.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00025 |
+| tag=prompt-injection | 2 | n/a/n/a | n/a/n/a | 100.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00023 |
 
 ## Details (with overrides)
 ### Numbers in replies that are not in the retrieved context (strict)
 - c002: 9000
 - c010: 9841223344
+- c016: 30 (of which only in the customer's text: 30)
 - c017: 14
 - c022: 9841234567 (of which only in the customer's text: 9841234567)
+- c028: 9000
 - c043: 9812345678 (of which only in the customer's text: 9812345678)
 - c050: 9841234567
 - c051: 15

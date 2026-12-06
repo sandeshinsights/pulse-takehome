@@ -125,9 +125,9 @@ def structured_vs_detector(rows: list[dict]) -> dict | None:
 
 # ---------------------------------------------------------------- main flow
 
-def get_outputs(engine: str, mock: bool, limit: int, score_only: bool) -> tuple[list[dict], Path]:
+def get_outputs(engine: str, mock: bool, limit: int, score_only: bool, tag: str = "") -> tuple[list[dict], Path]:
     suffix = "_mock" if mock else ""
-    path = RESULTS / f"{engine}_outputs{suffix}.jsonl"
+    path = RESULTS / f"{engine}{tag}_outputs{suffix}.jsonl"
     if score_only:
         if not path.exists():
             raise SystemExit(f"--score-only: {path} does not exist yet")
@@ -186,15 +186,16 @@ def main() -> None:
     ap.add_argument("--mock", action="store_true", help="no provider calls; placeholder replies")
     ap.add_argument("--limit", type=int, default=0, help="first N messages only")
     ap.add_argument("--score-only", action="store_true", help="re-score saved outputs; makes no calls")
+    ap.add_argument("--tag", default="", help="suffix for output/report files, e.g. _gpt41mini for an experiment run")
     args = ap.parse_args()
 
     load_dotenv()
-    rows, outputs_path = get_outputs(args.engine, args.mock, args.limit, args.score_only)
+    rows, outputs_path = get_outputs(args.engine, args.mock, args.limit, args.score_only, args.tag)
     report = build_report(args.engine, rows, outputs_path, args.mock)
 
     suffix = "_mock" if args.mock else ""
-    json_path = RESULTS / f"{args.engine}_report{suffix}.json"
-    md_path = RESULTS / f"{args.engine}_report{suffix}.md"
+    json_path = RESULTS / f"{args.engine}{args.tag}_report{suffix}.json"
+    md_path = RESULTS / f"{args.engine}{args.tag}_report{suffix}.md"
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     md_path.write_text(render_markdown(report), encoding="utf-8", newline="\n")
     print(f"wrote {json_path.relative_to(ROOT).as_posix()} and {md_path.relative_to(ROOT).as_posix()}")

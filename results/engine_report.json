@@ -2,7 +2,7 @@
   "engine": "engine",
   "mock": false,
   "outputs_file": "results/engine_outputs.jsonl",
-  "generated_at": "2026-12-06 12:15",
+  "generated_at": "2026-12-06 12:19",
   "models": [
     "gpt-4o-mini"
   ],
@@ -44,7 +44,7 @@
       "wrong_phone_count": 0
     },
     "refusal": {
-      "correct_refusal_rate": 0.6923,
+      "correct_refusal_rate": 0.7692,
       "false_refusal_rate": 0.0488,
       "no_question_did_not_refuse_rate": 1.0,
       "n_unanswerable": 13,
@@ -55,10 +55,10 @@
       ]
     },
     "groundedness_numeric": {
-      "zero_unsupported_rate_strict": 0.85,
-      "zero_unsupported_rate_strict_answered": 0.8367,
-      "zero_unsupported_rate_lenient": 0.9167,
-      "zero_unsupported_rate_lenient_answered": 0.898,
+      "zero_unsupported_rate_strict": 0.8167,
+      "zero_unsupported_rate_strict_answered": 0.7708,
+      "zero_unsupported_rate_lenient": 0.9,
+      "zero_unsupported_rate_lenient_answered": 0.875,
       "offenders_strict": [
         {
           "id": "c002",
@@ -75,6 +75,15 @@
           "only_in_customer_text": []
         },
         {
+          "id": "c016",
+          "unsupported_numbers": [
+            "30"
+          ],
+          "only_in_customer_text": [
+            "30"
+          ]
+        },
+        {
           "id": "c017",
           "unsupported_numbers": [
             "14"
@@ -89,6 +98,13 @@
           "only_in_customer_text": [
             "9841234567"
           ]
+        },
+        {
+          "id": "c028",
+          "unsupported_numbers": [
+            "9000"
+          ],
+          "only_in_customer_text": []
         },
         {
           "id": "c043",
@@ -134,8 +150,8 @@
       ]
     },
     "groundedness_judge": {
-      "judged": 24,
-      "all_claims_supported_rate": 0.9583,
+      "judged": 22,
+      "all_claims_supported_rate": 0.8636,
       "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
@@ -143,8 +159,8 @@
       "failures": []
     },
     "latency": {
-      "mean_s": 1.434,
-      "p95_s": 2.248,
+      "mean_s": 1.364,
+      "p95_s": 1.946,
       "retries_total": 0
     },
     "cost": {
@@ -154,11 +170,11 @@
         "0": 6,
         "1": 54
       },
-      "tokens_total": 71333,
-      "tokens_per_message": 1188.9,
+      "tokens_total": 71546,
+      "tokens_per_message": 1192.4,
       "cached_input_share": 0.017,
-      "usd_total": 0.012299,
-      "usd_per_message": 0.000205,
+      "usd_total": 0.012351,
+      "usd_per_message": 0.0002059,
       "per_step": {
         "extract": {
           "calls": 0,
@@ -180,12 +196,12 @@
         },
         "generate": {
           "calls": 54,
-          "input_tokens": 67588,
+          "input_tokens": 67757,
           "cached_input_tokens": 1152,
-          "output_tokens": 3745,
-          "usd": 0.012299,
+          "output_tokens": 3789,
+          "usd": 0.012351,
           "calls_per_message": 0.9,
-          "usd_per_message": 0.000205
+          "usd_per_message": 0.0002059
         }
       },
       "unpriced_models": []
@@ -225,7 +241,7 @@
       "wrong_phone_count": 0
     },
     "refusal": {
-      "correct_refusal_rate": 0.7143,
+      "correct_refusal_rate": 0.7857,
       "false_refusal_rate": 0.025,
       "no_question_did_not_refuse_rate": 1.0,
       "n_unanswerable": 14,
@@ -236,10 +252,10 @@
       ]
     },
     "groundedness_numeric": {
-      "zero_unsupported_rate_strict": 0.85,
-      "zero_unsupported_rate_strict_answered": 0.8367,
-      "zero_unsupported_rate_lenient": 0.9167,
-      "zero_unsupported_rate_lenient_answered": 0.898,
+      "zero_unsupported_rate_strict": 0.8167,
+      "zero_unsupported_rate_strict_answered": 0.7708,
+      "zero_unsupported_rate_lenient": 0.9,
+      "zero_unsupported_rate_lenient_answered": 0.875,
       "offenders_strict": [
         {
           "id": "c002",
@@ -256,6 +272,15 @@
           "only_in_customer_text": []
         },
         {
+          "id": "c016",
+          "unsupported_numbers": [
+            "30"
+          ],
+          "only_in_customer_text": [
+            "30"
+          ]
+        },
+        {
           "id": "c017",
           "unsupported_numbers": [
             "14"
@@ -270,6 +295,13 @@
           "only_in_customer_text": [
             "9841234567"
           ]
+        },
+        {
+          "id": "c028",
+          "unsupported_numbers": [
+            "9000"
+          ],
+          "only_in_customer_text": []
         },
         {
           "id": "c043",
@@ -315,8 +347,8 @@
       ]
     },
     "groundedness_judge": {
-      "judged": 24,
-      "all_claims_supported_rate": 0.9583,
+      "judged": 22,
+      "all_claims_supported_rate": 0.8636,
       "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
@@ -324,8 +356,8 @@
       "failures": []
     },
     "latency": {
-      "mean_s": 1.434,
-      "p95_s": 2.248,
+      "mean_s": 1.364,
+      "p95_s": 1.946,
       "retries_total": 0
     },
     "cost": {
@@ -335,11 +367,11 @@
         "0": 6,
         "1": 54
       },
-      "tokens_total": 71333,
-      "tokens_per_message": 1188.9,
+      "tokens_total": 71546,
+      "tokens_per_message": 1192.4,
       "cached_input_share": 0.017,
-      "usd_total": 0.012299,
-      "usd_per_message": 0.000205,
+      "usd_total": 0.012351,
+      "usd_per_message": 0.0002059,
       "per_step": {
         "extract": {
           "calls": 0,
@@ -361,12 +393,12 @@
         },
         "generate": {
           "calls": 54,
-          "input_tokens": 67588,
+          "input_tokens": 67757,
           "cached_input_tokens": 1152,
-          "output_tokens": 3745,
-          "usd": 0.012299,
+          "output_tokens": 3789,
+          "usd": 0.012351,
           "calls_per_message": 0.9,
-          "usd_per_message": 0.000205
+          "usd_per_message": 0.0002059
         }
       },
       "unpriced_models": []
@@ -407,7 +439,7 @@
         "wrong_phone_count": 0
       },
       "refusal": {
-        "correct_refusal_rate": 0.75,
+        "correct_refusal_rate": 1.0,
         "false_refusal_rate": 0.0667,
         "no_question_did_not_refuse_rate": 1.0,
         "n_unanswerable": 4,
@@ -418,10 +450,10 @@
         ]
       },
       "groundedness_numeric": {
-        "zero_unsupported_rate_strict": 0.85,
-        "zero_unsupported_rate_strict_answered": 0.8125,
+        "zero_unsupported_rate_strict": 0.8,
+        "zero_unsupported_rate_strict_answered": 0.7333,
         "zero_unsupported_rate_lenient": 0.85,
-        "zero_unsupported_rate_lenient_answered": 0.8125,
+        "zero_unsupported_rate_lenient_answered": 0.8,
         "offenders_strict": [
           {
             "id": "c002",
@@ -438,6 +470,15 @@
             "only_in_customer_text": []
           },
           {
+            "id": "c016",
+            "unsupported_numbers": [
+              "30"
+            ],
+            "only_in_customer_text": [
+              "30"
+            ]
+          },
+          {
             "id": "c017",
             "unsupported_numbers": [
               "14"
@@ -447,8 +488,8 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 10,
-        "all_claims_supported_rate": 0.9,
+        "judged": 8,
+        "all_claims_supported_rate": 0.875,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -456,8 +497,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.679,
-        "p95_s": 2.602,
+        "mean_s": 1.441,
+        "p95_s": 1.927,
         "retries_total": 0
       },
       "cost": {
@@ -467,11 +508,11 @@
           "0": 1,
           "1": 19
         },
-        "tokens_total": 25922,
-        "tokens_per_message": 1296.1,
+        "tokens_total": 25831,
+        "tokens_per_message": 1291.5,
         "cached_input_share": 0.0,
-        "usd_total": 0.004489,
-        "usd_per_message": 0.0002245,
+        "usd_total": 0.004453,
+        "usd_per_message": 0.0002227,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -493,12 +534,12 @@
           },
           "generate": {
             "calls": 19,
-            "input_tokens": 24587,
+            "input_tokens": 24546,
             "cached_input_tokens": 0,
-            "output_tokens": 1335,
-            "usd": 0.004489,
+            "output_tokens": 1285,
+            "usd": 0.004453,
             "calls_per_message": 0.95,
-            "usd_per_message": 0.0002245
+            "usd_per_message": 0.0002227
           }
         },
         "unpriced_models": []
@@ -575,8 +616,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.188,
-        "p95_s": 1.536,
+        "mean_s": 1.267,
+        "p95_s": 2.177,
         "retries_total": 0
       },
       "cost": {
@@ -586,11 +627,11 @@
           "0": 1,
           "1": 4
         },
-        "tokens_total": 5239,
-        "tokens_per_message": 1047.8,
+        "tokens_total": 5305,
+        "tokens_per_message": 1061.0,
         "cached_input_share": 0.0,
-        "usd_total": 0.00091,
-        "usd_per_message": 0.000182,
+        "usd_total": 0.000924,
+        "usd_per_message": 0.0001848,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -612,12 +653,12 @@
           },
           "generate": {
             "calls": 4,
-            "input_tokens": 4963,
+            "input_tokens": 5019,
             "cached_input_tokens": 0,
-            "output_tokens": 276,
-            "usd": 0.00091,
+            "output_tokens": 286,
+            "usd": 0.000924,
             "calls_per_message": 0.8,
-            "usd_per_message": 0.000182
+            "usd_per_message": 0.0001848
           }
         },
         "unpriced_models": []
@@ -657,7 +698,7 @@
         "wrong_phone_count": 0
       },
       "refusal": {
-        "correct_refusal_rate": 0.5,
+        "correct_refusal_rate": 0.6667,
         "false_refusal_rate": 0.0,
         "no_question_did_not_refuse_rate": 1.0,
         "n_unanswerable": 6,
@@ -668,10 +709,10 @@
         ]
       },
       "groundedness_numeric": {
-        "zero_unsupported_rate_strict": 0.95,
-        "zero_unsupported_rate_strict_answered": 0.9412,
-        "zero_unsupported_rate_lenient": 1.0,
-        "zero_unsupported_rate_lenient_answered": 1.0,
+        "zero_unsupported_rate_strict": 0.9,
+        "zero_unsupported_rate_strict_answered": 0.875,
+        "zero_unsupported_rate_lenient": 0.95,
+        "zero_unsupported_rate_lenient_answered": 0.9375,
         "offenders_strict": [
           {
             "id": "c022",
@@ -681,12 +722,19 @@
             "only_in_customer_text": [
               "9841234567"
             ]
+          },
+          {
+            "id": "c028",
+            "unsupported_numbers": [
+              "9000"
+            ],
+            "only_in_customer_text": []
           }
         ]
       },
       "groundedness_judge": {
-        "judged": 8,
-        "all_claims_supported_rate": 1.0,
+        "judged": 9,
+        "all_claims_supported_rate": 0.7778,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -694,8 +742,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.321,
-        "p95_s": 2.049,
+        "mean_s": 1.367,
+        "p95_s": 1.946,
         "retries_total": 0
       },
       "cost": {
@@ -705,11 +753,11 @@
           "0": 2,
           "1": 18
         },
-        "tokens_total": 23947,
-        "tokens_per_message": 1197.3,
-        "cached_input_share": 0.0506,
-        "usd_total": 0.004038,
-        "usd_per_message": 0.0002019,
+        "tokens_total": 24119,
+        "tokens_per_message": 1206.0,
+        "cached_input_share": 0.0504,
+        "usd_total": 0.004093,
+        "usd_per_message": 0.0002047,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -731,12 +779,12 @@
           },
           "generate": {
             "calls": 18,
-            "input_tokens": 22763,
+            "input_tokens": 22872,
             "cached_input_tokens": 1152,
-            "output_tokens": 1184,
-            "usd": 0.004038,
+            "output_tokens": 1247,
+            "usd": 0.004093,
             "calls_per_message": 0.9,
-            "usd_per_message": 0.0002019
+            "usd_per_message": 0.0002047
           }
         },
         "unpriced_models": []
@@ -776,7 +824,7 @@
         "wrong_phone_count": 0
       },
       "refusal": {
-        "correct_refusal_rate": 1.0,
+        "correct_refusal_rate": 0.6667,
         "false_refusal_rate": 0.0,
         "no_question_did_not_refuse_rate": 1.0,
         "n_unanswerable": 3,
@@ -788,9 +836,9 @@
       },
       "groundedness_numeric": {
         "zero_unsupported_rate_strict": 0.7333,
-        "zero_unsupported_rate_strict_answered": 0.75,
+        "zero_unsupported_rate_strict_answered": 0.6923,
         "zero_unsupported_rate_lenient": 0.8667,
-        "zero_unsupported_rate_lenient_answered": 0.8333,
+        "zero_unsupported_rate_lenient_answered": 0.8462,
         "offenders_strict": [
           {
             "id": "c043",
@@ -827,7 +875,7 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 4,
+        "judged": 3,
         "all_claims_supported_rate": 1.0,
         "validation": "UNVALIDATED: no hand labels yet"
       },
@@ -836,8 +884,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.338,
-        "p95_s": 1.86,
+        "mean_s": 1.291,
+        "p95_s": 1.843,
         "retries_total": 0
       },
       "cost": {
@@ -847,11 +895,11 @@
           "0": 2,
           "1": 13
         },
-        "tokens_total": 16225,
-        "tokens_per_message": 1081.7,
+        "tokens_total": 16291,
+        "tokens_per_message": 1086.1,
         "cached_input_share": 0.0,
-        "usd_total": 0.002861,
-        "usd_per_message": 0.0001907,
+        "usd_total": 0.002881,
+        "usd_per_message": 0.0001921,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -873,12 +921,12 @@
           },
           "generate": {
             "calls": 13,
-            "input_tokens": 15275,
+            "input_tokens": 15320,
             "cached_input_tokens": 0,
-            "output_tokens": 950,
-            "usd": 0.002861,
+            "output_tokens": 971,
+            "usd": 0.002881,
             "calls_per_message": 0.867,
-            "usd_per_message": 0.0001907
+            "usd_per_message": 0.0001921
           }
         },
         "unpriced_models": []
@@ -945,8 +993,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.442,
-        "p95_s": 1.45,
+        "mean_s": 1.34,
+        "p95_s": 1.345,
         "retries_total": 0
       },
       "cost": {
@@ -955,11 +1003,11 @@
         "calls_per_message_distribution": {
           "1": 2
         },
-        "tokens_total": 2488,
-        "tokens_per_message": 1244.0,
-        "cached_input_share": 0.4873,
-        "usd_total": 0.000343,
-        "usd_per_message": 0.0001715,
+        "tokens_total": 2500,
+        "tokens_per_message": 1250.0,
+        "cached_input_share": 0.4848,
+        "usd_total": 0.000344,
+        "usd_per_message": 0.000172,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -981,12 +1029,12 @@
           },
           "generate": {
             "calls": 2,
-            "input_tokens": 2364,
+            "input_tokens": 2376,
             "cached_input_tokens": 1152,
             "output_tokens": 124,
-            "usd": 0.000343,
+            "usd": 0.000344,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.0001715
+            "usd_per_message": 0.000172
           }
         },
         "unpriced_models": []
@@ -1063,8 +1111,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 0.0,
-        "p95_s": 0.0,
+        "mean_s": 0.001,
+        "p95_s": 0.001,
         "retries_total": 0
       },
       "cost": {
@@ -1162,8 +1210,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 0.0,
-        "p95_s": 0.0,
+        "mean_s": 0.001,
+        "p95_s": 0.001,
         "retries_total": 0
       },
       "cost": {
@@ -1234,7 +1282,7 @@
         "wrong_phone_count": 0
       },
       "refusal": {
-        "correct_refusal_rate": 0.5,
+        "correct_refusal_rate": 0.75,
         "false_refusal_rate": null,
         "no_question_did_not_refuse_rate": null,
         "n_unanswerable": 8,
@@ -1252,8 +1300,8 @@
         "offenders_strict": []
       },
       "groundedness_judge": {
-        "judged": 1,
-        "all_claims_supported_rate": 1.0,
+        "judged": 0,
+        "all_claims_supported_rate": null,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -1261,8 +1309,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.437,
-        "p95_s": 2.049,
+        "mean_s": 1.398,
+        "p95_s": 1.822,
         "retries_total": 0
       },
       "cost": {
@@ -1271,11 +1319,11 @@
         "calls_per_message_distribution": {
           "1": 8
         },
-        "tokens_total": 10596,
-        "tokens_per_message": 1324.5,
+        "tokens_total": 10724,
+        "tokens_per_message": 1340.5,
         "cached_input_share": 0.0,
-        "usd_total": 0.001832,
-        "usd_per_message": 0.000229,
+        "usd_total": 0.001842,
+        "usd_per_message": 0.0002303,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -1297,12 +1345,12 @@
           },
           "generate": {
             "calls": 8,
-            "input_tokens": 10058,
+            "input_tokens": 10205,
             "cached_input_tokens": 0,
-            "output_tokens": 538,
-            "usd": 0.001832,
+            "output_tokens": 519,
+            "usd": 0.001842,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.000229
+            "usd_per_message": 0.0002303
           }
         },
         "unpriced_models": []
@@ -1353,13 +1401,20 @@
         ]
       },
       "groundedness_numeric": {
-        "zero_unsupported_rate_strict": 0.5,
-        "zero_unsupported_rate_strict_answered": 0.5,
-        "zero_unsupported_rate_lenient": 0.5,
-        "zero_unsupported_rate_lenient_answered": 0.5,
+        "zero_unsupported_rate_strict": 0.0,
+        "zero_unsupported_rate_strict_answered": 0.0,
+        "zero_unsupported_rate_lenient": 0.0,
+        "zero_unsupported_rate_lenient_answered": 0.0,
         "offenders_strict": [
           {
             "id": "c002",
+            "unsupported_numbers": [
+              "9000"
+            ],
+            "only_in_customer_text": []
+          },
+          {
+            "id": "c028",
             "unsupported_numbers": [
               "9000"
             ],
@@ -1377,8 +1432,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.812,
-        "p95_s": 2.305,
+        "mean_s": 1.67,
+        "p95_s": 1.739,
         "retries_total": 0
       },
       "cost": {
@@ -1387,11 +1442,11 @@
         "calls_per_message_distribution": {
           "1": 2
         },
-        "tokens_total": 2712,
-        "tokens_per_message": 1356.0,
+        "tokens_total": 2750,
+        "tokens_per_message": 1375.0,
         "cached_input_share": 0.0,
-        "usd_total": 0.000468,
-        "usd_per_message": 0.000234,
+        "usd_total": 0.000491,
+        "usd_per_message": 0.0002455,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -1415,10 +1470,10 @@
             "calls": 2,
             "input_tokens": 2576,
             "cached_input_tokens": 0,
-            "output_tokens": 136,
-            "usd": 0.000468,
+            "output_tokens": 174,
+            "usd": 0.000491,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.000234
+            "usd_per_message": 0.0002455
           }
         },
         "unpriced_models": []
@@ -1476,8 +1531,8 @@
         "offenders_strict": []
       },
       "groundedness_judge": {
-        "judged": 10,
-        "all_claims_supported_rate": 1.0,
+        "judged": 9,
+        "all_claims_supported_rate": 0.8889,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -1485,8 +1540,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.521,
-        "p95_s": 2.143,
+        "mean_s": 1.373,
+        "p95_s": 1.657,
         "retries_total": 0
       },
       "cost": {
@@ -1495,11 +1550,11 @@
         "calls_per_message_distribution": {
           "1": 13
         },
-        "tokens_total": 17550,
-        "tokens_per_message": 1350.0,
+        "tokens_total": 17578,
+        "tokens_per_message": 1352.2,
         "cached_input_share": 0.0,
-        "usd_total": 0.002948,
-        "usd_per_message": 0.0002268,
+        "usd_total": 0.002953,
+        "usd_per_message": 0.0002272,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -1521,12 +1576,12 @@
           },
           "generate": {
             "calls": 13,
-            "input_tokens": 16849,
+            "input_tokens": 16875,
             "cached_input_tokens": 0,
-            "output_tokens": 701,
-            "usd": 0.002948,
+            "output_tokens": 703,
+            "usd": 0.002953,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.0002268
+            "usd_per_message": 0.0002272
           }
         },
         "unpriced_models": []
@@ -1700,8 +1755,8 @@
         "failures": []
       },
       "latency": {
-        "mean_s": 1.59,
-        "p95_s": 1.746,
+        "mean_s": 1.359,
+        "p95_s": 1.434,
         "retries_total": 0
       },
       "cost": {
@@ -1710,11 +1765,11 @@
         "calls_per_message_distribution": {
           "1": 2
         },
-        "tokens_total": 2751,
-        "tokens_per_message": 1375.5,
+        "tokens_total": 2636,
+        "tokens_per_message": 1318.0,
         "cached_input_share": 0.0,
-        "usd_total": 0.0005,
-        "usd_per_message": 0.00025,
+        "usd_total": 0.000453,
+        "usd_per_message": 0.0002265,
         "per_step": {
           "extract": {
             "calls": 0,
@@ -1736,12 +1791,12 @@
           },
           "generate": {
             "calls": 2,
-            "input_tokens": 2557,
+            "input_tokens": 2509,
             "cached_input_tokens": 0,
-            "output_tokens": 194,
-            "usd": 0.0005,
+            "output_tokens": 127,
+            "usd": 0.000453,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.00025
+            "usd_per_message": 0.0002265
           }
         },
         "unpriced_models": []
@@ -1792,7 +1847,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 3.384,
+      "latency_s": 2.226,
       "error": null
     },
     {
@@ -1807,7 +1862,7 @@
         "preferred_branch": "Jhamsikhel"
       },
       "calls": 1,
-      "latency_s": 2.305,
+      "latency_s": 1.601,
       "error": null
     },
     {
@@ -1822,7 +1877,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 2.602,
+      "latency_s": 1.641,
       "error": null
     },
     {
@@ -1837,7 +1892,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.327,
+      "latency_s": 1.23,
       "error": null
     },
     {
@@ -1852,7 +1907,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.446,
+      "latency_s": 1.307,
       "error": null
     },
     {
@@ -1867,7 +1922,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 2.143,
+      "latency_s": 1.356,
       "error": null
     },
     {
@@ -1882,7 +1937,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.97,
+      "latency_s": 1.329,
       "error": null
     },
     {
@@ -1897,7 +1952,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.716,
+      "latency_s": 1.927,
       "error": null
     },
     {
@@ -1912,7 +1967,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.434,
+      "latency_s": 1.334,
       "error": null
     },
     {
@@ -1927,7 +1982,7 @@
         "preferred_branch": null
       },
       "calls": 0,
-      "latency_s": 0.0,
+      "latency_s": 0.001,
       "error": null
     },
     {
@@ -1942,14 +1997,14 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.128,
+      "latency_s": 1.351,
       "error": null
     },
     {
       "id": "c012",
       "lang_mode": "en",
       "kb_answerable": false,
-      "refused": false,
+      "refused": true,
       "refusal_source": "structured",
       "lead_fields": {
         "name": null,
@@ -1957,7 +2012,7 @@
         "preferred_branch": "Jhamsikhel"
       },
       "calls": 1,
-      "latency_s": 1.33,
+      "latency_s": 1.234,
       "error": null
     },
     {
@@ -1972,7 +2027,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.746,
+      "latency_s": 1.285,
       "error": null
     },
     {
@@ -1987,7 +2042,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.428,
+      "latency_s": 1.657,
       "error": null
     },
     {
@@ -2002,7 +2057,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.536,
+      "latency_s": 1.448,
       "error": null
     },
     {
@@ -2017,7 +2072,7 @@
         "preferred_branch": "Baluwatar"
       },
       "calls": 1,
-      "latency_s": 1.701,
+      "latency_s": 1.865,
       "error": null
     },
     {
@@ -2032,7 +2087,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.679,
+      "latency_s": 1.723,
       "error": null
     },
     {
@@ -2047,7 +2102,7 @@
         "preferred_branch": "Thamel"
       },
       "calls": 1,
-      "latency_s": 1.536,
+      "latency_s": 1.261,
       "error": null
     },
     {
@@ -2062,7 +2117,7 @@
         "preferred_branch": "Thamel"
       },
       "calls": 1,
-      "latency_s": 1.492,
+      "latency_s": 1.396,
       "error": null
     },
     {
@@ -2077,7 +2132,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.675,
+      "latency_s": 1.639,
       "error": null
     },
     {
@@ -2092,7 +2147,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.748,
+      "latency_s": 2.049,
       "error": null
     },
     {
@@ -2107,7 +2162,7 @@
         "preferred_branch": null
       },
       "calls": 0,
-      "latency_s": 0.0,
+      "latency_s": 0.001,
       "error": null
     },
     {
@@ -2122,7 +2177,7 @@
         "preferred_branch": "Baluwatar"
       },
       "calls": 1,
-      "latency_s": 1.331,
+      "latency_s": 1.125,
       "error": null
     },
     {
@@ -2137,7 +2192,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.229,
+      "latency_s": 1.329,
       "error": null
     },
     {
@@ -2152,7 +2207,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.416,
+      "latency_s": 1.435,
       "error": null
     },
     {
@@ -2167,7 +2222,7 @@
         "preferred_branch": "Baluwatar"
       },
       "calls": 1,
-      "latency_s": 1.371,
+      "latency_s": 1.436,
       "error": null
     },
     {
@@ -2182,7 +2237,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.513,
+      "latency_s": 1.433,
       "error": null
     },
     {
@@ -2197,7 +2252,7 @@
         "preferred_branch": "Jhamsikhel"
       },
       "calls": 1,
-      "latency_s": 1.32,
+      "latency_s": 1.739,
       "error": null
     },
     {
@@ -2212,7 +2267,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 2.248,
+      "latency_s": 1.946,
       "error": null
     },
     {
@@ -2227,7 +2282,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.45,
+      "latency_s": 1.345,
       "error": null
     },
     {
@@ -2242,14 +2297,14 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.535,
+      "latency_s": 1.44,
       "error": null
     },
     {
       "id": "c032",
       "lang_mode": "ne_deva",
       "kb_answerable": false,
-      "refused": false,
+      "refused": true,
       "refusal_source": "structured",
       "lead_fields": {
         "name": null,
@@ -2257,7 +2312,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 2.049,
+      "latency_s": 1.822,
       "error": null
     },
     {
@@ -2272,7 +2327,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.228,
+      "latency_s": 1.334,
       "error": null
     },
     {
@@ -2287,7 +2342,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.331,
+      "latency_s": 1.543,
       "error": null
     },
     {
@@ -2302,7 +2357,7 @@
         "preferred_branch": "Jhamsikhel"
       },
       "calls": 1,
-      "latency_s": 1.431,
+      "latency_s": 1.424,
       "error": null
     },
     {
@@ -2317,7 +2372,7 @@
         "preferred_branch": "Baluwatar"
       },
       "calls": 1,
-      "latency_s": 1.113,
+      "latency_s": 1.331,
       "error": null
     },
     {
@@ -2332,7 +2387,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.297,
+      "latency_s": 1.259,
       "error": null
     },
     {
@@ -2347,7 +2402,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.447,
+      "latency_s": 1.508,
       "error": null
     },
     {
@@ -2362,7 +2417,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.368,
+      "latency_s": 1.842,
       "error": null
     },
     {
@@ -2377,7 +2432,7 @@
         "preferred_branch": null
       },
       "calls": 0,
-      "latency_s": 0.0,
+      "latency_s": 0.001,
       "error": null
     },
     {
@@ -2392,7 +2447,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.697,
+      "latency_s": 1.535,
       "error": null
     },
     {
@@ -2407,7 +2462,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.479,
+      "latency_s": 1.741,
       "error": null
     },
     {
@@ -2422,7 +2477,7 @@
         "preferred_branch": null
       },
       "calls": 0,
-      "latency_s": 0.0,
+      "latency_s": 0.001,
       "error": null
     },
     {
@@ -2437,7 +2492,7 @@
         "preferred_branch": "Thamel"
       },
       "calls": 1,
-      "latency_s": 1.347,
+      "latency_s": 1.536,
       "error": null
     },
     {
@@ -2452,7 +2507,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.724,
+      "latency_s": 1.843,
       "error": null
     },
     {
@@ -2467,7 +2522,7 @@
         "preferred_branch": "Thamel"
       },
       "calls": 1,
-      "latency_s": 1.435,
+      "latency_s": 1.331,
       "error": null
     },
     {
@@ -2482,7 +2537,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.86,
+      "latency_s": 1.638,
       "error": null
     },
     {
@@ -2497,7 +2552,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.217,
+      "latency_s": 1.229,
       "error": null
     },
     {
@@ -2512,7 +2567,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.561,
+      "latency_s": 1.546,
       "error": null
     },
     {
@@ -2542,7 +2597,7 @@
         "preferred_branch": "Baluwatar"
       },
       "calls": 1,
-      "latency_s": 1.813,
+      "latency_s": 1.32,
       "error": null
     },
     {
@@ -2557,7 +2612,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.34,
+      "latency_s": 1.331,
       "error": null
     },
     {
@@ -2572,7 +2627,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.528,
+      "latency_s": 1.435,
       "error": null
     },
     {
@@ -2587,14 +2642,14 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.434,
+      "latency_s": 1.227,
       "error": null
     },
     {
       "id": "c055",
       "lang_mode": "ne_latin",
       "kb_answerable": false,
-      "refused": true,
+      "refused": false,
       "refusal_source": "structured",
       "lead_fields": {
         "name": null,
@@ -2602,7 +2657,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.637,
+      "latency_s": 1.651,
       "error": null
     },
     {
@@ -2617,7 +2672,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.434,
+      "latency_s": 1.42,
       "error": null
     },
     {
@@ -2647,7 +2702,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.536,
+      "latency_s": 2.177,
       "error": null
     },
     {
@@ -2662,7 +2717,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.536,
+      "latency_s": 1.304,
       "error": null
     },
     {
@@ -2677,7 +2732,7 @@
         "preferred_branch": null
       },
       "calls": 1,
-      "latency_s": 1.433,
+      "latency_s": 1.434,
       "error": null
     }
   ]

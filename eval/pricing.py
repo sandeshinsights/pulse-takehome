@@ -13,6 +13,8 @@ PRICES_SOURCE = "https://developers.openai.com/api/docs/pricing"
 PRICES_PER_1M = {
     "gpt-4o": {"input": 2.50, "cached": 1.25, "output": 10.00},
     "gpt-4o-mini": {"input": 0.15, "cached": 0.075, "output": 0.60},
+    # https://developers.openai.com/api/docs/models/gpt-4.1-mini, checked 2026-12-06 (also marked deprecated)
+    "gpt-4.1-mini": {"input": 0.40, "cached": 0.10, "output": 1.60},
 }
 
 
