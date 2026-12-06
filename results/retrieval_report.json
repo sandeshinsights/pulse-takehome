@@ -4,21 +4,21 @@
     "summary": {
       "all": {
         "n": 40,
-        "hit@1": 0.575,
-        "hit@3": 0.65,
+        "hit@1": 0.6,
+        "hit@3": 0.725,
         "hit@5": 0.725,
-        "recall@1": 0.421,
-        "recall@3": 0.504,
-        "recall@5": 0.579
+        "recall@1": 0.446,
+        "recall@3": 0.567,
+        "recall@5": 0.588
       },
       "en": {
         "n": 15,
-        "hit@1": 0.733,
-        "hit@3": 0.867,
+        "hit@1": 0.8,
+        "hit@3": 1,
         "hit@5": 1,
-        "recall@1": 0.622,
-        "recall@3": 0.778,
-        "recall@5": 0.878
+        "recall@1": 0.689,
+        "recall@3": 0.878,
+        "recall@5": 0.9
       },
       "mixed": {
         "n": 3,
@@ -41,10 +41,10 @@
       "ne_latin": {
         "n": 10,
         "hit@1": 0.6,
-        "hit@3": 0.6,
+        "hit@3": 0.7,
         "hit@5": 0.7,
         "recall@1": 0.45,
-        "recall@3": 0.5,
+        "recall@3": 0.6,
         "recall@5": 0.6
       }
     },
@@ -56,8 +56,8 @@
           "19-amenities.md"
         ],
         "got": [
-          "05-mulya-suchi-ne.md",
           "08-nishulka-parikshan-ne.md",
+          "05-mulya-suchi-ne.md",
           "05-mulya-suchi-ne.md",
           "23-mahila-samaya-ne.md",
           "05-mulya-suchi-ne.md"
@@ -201,11 +201,11 @@
       "all": {
         "n": 40,
         "hit@1": 0.9,
-        "hit@3": 1,
+        "hit@3": 0.975,
         "hit@5": 1,
         "recall@1": 0.683,
-        "recall@3": 0.829,
-        "recall@5": 0.854
+        "recall@3": 0.804,
+        "recall@5": 0.875
       },
       "en": {
         "n": 15,
@@ -214,7 +214,7 @@
         "hit@5": 1,
         "recall@1": 0.856,
         "recall@3": 0.878,
-        "recall@5": 0.878
+        "recall@5": 0.9
       },
       "mixed": {
         "n": 3,
@@ -223,15 +223,15 @@
         "hit@5": 1,
         "recall@1": 0.667,
         "recall@3": 0.667,
-        "recall@5": 0.667
+        "recall@5": 0.833
       },
       "ne_deva": {
         "n": 12,
         "hit@1": 0.833,
-        "hit@3": 1,
+        "hit@3": 0.917,
         "hit@5": 1,
         "recall@1": 0.583,
-        "recall@3": 0.833,
+        "recall@3": 0.75,
         "recall@5": 0.875
       },
       "ne_latin": {
@@ -249,21 +249,21 @@
   "score_by_answerable": {
     "False": {
       "n": 14,
-      "min": 6.28,
-      "median": 11.5195,
-      "max": 28.079
+      "min": 6.123,
+      "median": 10.1495,
+      "max": 27.936
     },
     "None": {
       "n": 6,
-      "min": 3.441,
-      "median": 4.6905,
-      "max": 8.328
+      "min": 3.388,
+      "median": 4.5255,
+      "max": 8.246
     },
     "True": {
       "n": 40,
-      "min": 7.597,
-      "median": 17.0295,
-      "max": 46.771
+      "min": 7.303,
+      "median": 15.989,
+      "max": 43.389
     }
   }
 }

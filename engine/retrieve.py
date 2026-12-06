@@ -10,10 +10,10 @@ handled by an explicit expansion dictionary whose effect we measure
 from __future__ import annotations
 
 import json
-import math
 import re
-from collections import Counter
 from pathlib import Path
+
+from rank_bm25 import BM25Okapi
 
 from engine.schemas import Chunk, RetrievalResult
 
@@ -100,37 +100,19 @@ def expand(tokens: list[str]) -> list[str]:
 
 # ---------------------------------------------------------------- BM25
 
-class BM25:
-    """Okapi BM25 with the non-negative idf variant (log(1 + ...)), so very common
-    terms cannot push a score below zero. k1/b are the usual defaults."""
-
-    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75) -> None:
-        self.docs, self.k1, self.b = [Counter(d) for d in docs], k1, b
-        self.lengths = [len(d) for d in docs]
-        self.avg = sum(self.lengths) / len(docs)
-        df = Counter(t for d in self.docs for t in d)
-        n = len(docs)
-        self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
-
-    def scores(self, query: list[str]) -> list[float]:
-        out = []
-        for doc, length in zip(self.docs, self.lengths):
-            norm = self.k1 * (1 - self.b + self.b * length / self.avg)
-            out.append(sum(self.idf.get(t, 0.0) * doc[t] * (self.k1 + 1) / (doc[t] + norm)
-                           for t in query if t in doc))
-        return out
-
-
 class Retriever:
+    """BM25Okapi from rank_bm25 (k1=1.5, b=0.75). Replaced a 20-line built-in BM25
+    (see git history before Core 4); comparison in results/ablations.md (row C4)."""
+
     def __init__(self, chunks: list[Chunk] | None = None, use_expansion: bool = True) -> None:
         self.chunks = chunks or load_chunks()
         self.use_expansion = use_expansion
-        self.bm25 = BM25([tokenize(c.text) for c in self.chunks])
+        self.bm25 = BM25Okapi([tokenize(c.text) for c in self.chunks])
 
     def search(self, query: str, k: int = 5) -> RetrievalResult:
         tokens = tokenize(query)
         if self.use_expansion:
             tokens = expand(tokens)
-        scored = sorted(zip(self.chunks, self.bm25.scores(tokens)), key=lambda x: -x[1])
+        scored = sorted(zip(self.chunks, self.bm25.get_scores(tokens)), key=lambda x: -x[1])
         top = [(c, round(s, 3)) for c, s in scored[:k] if s > 0]
         return RetrievalResult(chunks=[c for c, _ in top], scores=[s for _, s in top])

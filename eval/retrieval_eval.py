@@ -48,12 +48,12 @@ def score_separation(retriever: Retriever, records: list[dict]) -> dict:
 
 
 def render(report: dict) -> str:
-    lines = ["# Retrieval report (BM25, heading chunks, no provider calls)", "",
+    lines = ["# Retrieval report (rank_bm25 BM25Okapi, heading chunks, no provider calls)", "",
              f"Chunks indexed: {report['chunks']}. Labels: with overrides.", ""]
     for variant in ("no_expansion", "with_expansion"):
-        lines += [f"## {variant.replace('_', ' ')}", "| slice | n | hit@1 | hit@3 | hit@5 | doc-recall@5 |", "|---|---|---|---|---|---|"]
+        lines += [f"## {variant.replace('_', ' ')}", "| slice | n | hit@1 | hit@3 | hit@5 | recall@1 | recall@3 | recall@5 |", "|---|---|---|---|---|---|---|---|"]
         for g, s in report[variant]["summary"].items():
-            lines.append(f"| {g} | {s['n']} | {s['hit@1']:.0%} | {s['hit@3']:.0%} | {s['hit@5']:.0%} | {s['recall@5']:.0%} |")
+            lines.append(f"| {g} | {s['n']} | {s['hit@1']:.0%} | {s['hit@3']:.0%} | {s['hit@5']:.0%} | {s['recall@1']:.0%} | {s['recall@3']:.0%} | {s['recall@5']:.0%} |")
         misses = report[variant]["misses_at_5"]
         lines += ["", "Misses at k=5: " + (", ".join(f"{m['id']} ({m['lang_mode']})" for m in misses) or "none"), ""]
     lines += ["## Top-1 BM25 score by kb_answerable (for the guardrail threshold)", "| kb_answerable | n | min | median | max |", "|---|---|---|---|---|"]

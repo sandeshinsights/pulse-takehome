@@ -22,8 +22,8 @@ from engine.schemas import EngineOutput, LeadFields, RetrievalResult, StepUsage
 
 TOP_K = 5
 HISTORY_TURNS = 2
-# Lowest top-1 BM25 score among answerable questions is ~7.6, highest among
-# no-question messages 8.3, and the lead-carrying c016 question scores 16.9
+# With rank_bm25: highest top-1 score among no-question messages is 8.25, and
+# the lead-carrying c016 question scores 16.0
 # (results/retrieval_report.md). 10 separates "lead/thanks only" from "has a topic".
 SKIP_MAX_SCORE = 10.0
 # Below this, retrieval found nothing relevant; if the model still claims a KB
