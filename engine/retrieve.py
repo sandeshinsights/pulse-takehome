@@ -13,19 +13,13 @@ import json
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass
 from pathlib import Path
+
+from engine.schemas import Chunk, RetrievalResult
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPANSIONS = {k: v for k, v in json.loads((Path(__file__).parent / "expansions.json").read_text(encoding="utf-8")).items()
               if not k.startswith("_")}
-
-
-@dataclass
-class Chunk:
-    id: str
-    doc: str
-    text: str
 
 
 # ---------------------------------------------------------------- chunking
@@ -73,7 +67,7 @@ def chunk_document(name: str, text: str) -> list[Chunk]:
             current.append(line)
     sections.append((heading, current))
     texts = [t for head, body in sections for t in _split_section(f"# {head}", body)]
-    return [Chunk(f"{name}#{i}", name, t) for i, t in enumerate(texts)]
+    return [Chunk(id=f"{name}#{i}", doc=name, text=t) for i, t in enumerate(texts)]
 
 
 def load_chunks(kb_dir: Path = ROOT / "kb") -> list[Chunk]:
@@ -133,9 +127,10 @@ class Retriever:
         self.use_expansion = use_expansion
         self.bm25 = BM25([tokenize(c.text) for c in self.chunks])
 
-    def search(self, query: str, k: int = 5) -> list[tuple[Chunk, float]]:
+    def search(self, query: str, k: int = 5) -> RetrievalResult:
         tokens = tokenize(query)
         if self.use_expansion:
             tokens = expand(tokens)
         scored = sorted(zip(self.chunks, self.bm25.scores(tokens)), key=lambda x: -x[1])
-        return [(c, round(s, 3)) for c, s in scored[:k] if s > 0]
+        top = [(c, round(s, 3)) for c, s in scored[:k] if s > 0]
+        return RetrievalResult(chunks=[c for c, _ in top], scores=[s for _, s in top])

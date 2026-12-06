@@ -18,6 +18,7 @@ import time
 from engine.extract import PROFILE, detect_language, extract_leads, reply_script_for
 from engine.llm import LLM
 from engine.retrieve import Retriever
+from engine.schemas import EngineOutput, LeadFields, RetrievalResult, StepUsage
 
 TOP_K = 5
 HISTORY_TURNS = 2
@@ -45,10 +46,9 @@ def _template_key(lang: str) -> str:
     return "ne_latin" if lang in ("ne_latin", "mixed") else lang
 
 
-def acknowledgement(lang: str, leads: dict) -> str:
+def acknowledgement(lang: str, leads: LeadFields) -> str:
     """Templated reply for lead-only or thanks messages. States only what we captured."""
-    name = leads.get("name")
-    phone = leads.get("phone")
+    name, phone = leads.name, leads.phone
     key = _template_key(lang)
     if key == "ne_deva":
         phone = phone.translate(str.maketrans("0123456789", "०१२३४५६७८९")) if phone else None
@@ -80,7 +80,7 @@ _QUESTION_WORDS = re.compile(
 _THANKS = re.compile(r"\b(thanks|thank you|dhanyabad|dhanyavad|ok|okay)\b|धन्यवाद|ठीक छ", re.IGNORECASE)
 
 
-def needs_no_model(message: str, leads: dict, top_score: float) -> bool:
+def needs_no_model(message: str, leads: LeadFields, top_score: float) -> bool:
     """True for lead-only or thanks messages: no question cue and no KB topic.
 
     The score test catches statements that are really questions ("I'm looking at a
@@ -88,7 +88,7 @@ def needs_no_model(message: str, leads: dict, top_score: float) -> bool:
     """
     if "?" in message or _QUESTION_WORDS.search(message):
         return False
-    has_signal = any(leads.values()) or bool(_THANKS.search(message))
+    has_signal = leads.any() or bool(_THANKS.search(message))
     return has_signal and top_score < SKIP_MAX_SCORE
 
 
@@ -126,10 +126,10 @@ Return JSON with:
 - "name": the customer's name if they state it in their message, else null
 - "cited_chunks": ids of the chunks you used"""
 
-def build_user_prompt(message: str, history: list[dict], hits, lang: str, leads: dict) -> str:
-    context = "\n\n".join(f"[{c.id}]\n{c.text}" for c, _ in hits) or "(nothing relevant found)"
+def build_user_prompt(message: str, history: list[dict], hits: RetrievalResult, lang: str, leads: LeadFields) -> str:
+    context = "\n\n".join(f"[{c.id}]\n{c.text}" for c in hits.chunks) or "(nothing relevant found)"
     turns = "\n".join(f"{t['role']}: {t['text']}" for t in history[-HISTORY_TURNS:]) or "(none)"
-    captured = ", ".join(f"{k}={v}" for k, v in leads.items() if v) or "nothing yet"
+    captured = ", ".join(f"{k}={v}" for k, v in leads.model_dump().items() if v) or "nothing yet"
     return (f"CONTEXT:\n{context}\n\nRECENT TURNS:\n{turns}\n\nALREADY CAPTURED: {captured}\n"
             f"REPLY LANGUAGE: {SCRIPT_INSTRUCTION[lang]}\n\nCUSTOMER MESSAGE:\n<<<{message}>>>")
 
@@ -146,14 +146,14 @@ def _numbers(text: str) -> set[int]:
     return {int(n) for n in re.findall(r"\d+", text)}
 
 
-def unsupported_numbers(reply: str, hits, leads: dict) -> set[int]:
+def unsupported_numbers(reply: str, hits: RetrievalResult, leads: LeadFields) -> set[int]:
     """Numbers in the reply that are not in the context, the escalation details or
     the customer's own captured phone. Sums of two context numbers are allowed so a
     correct total (8,500 + 500 = 9,000) survives; the prompt asks to show the parts."""
-    allowed = set().union(*(_numbers(c.text) for c, _ in hits)) if hits else set()
+    allowed = set().union(*(_numbers(c.text) for c in hits.chunks)) if hits.chunks else set()
     allowed |= _numbers(" ".join(PROFILE["business_contact_numbers"]))
-    if leads.get("phone"):
-        allowed |= _numbers(leads["phone"])
+    if leads.phone:
+        allowed |= _numbers(leads.phone)
     sums = {a + b for a in allowed for b in allowed}
     return {n for n in _numbers(reply) if n not in allowed and n not in sums}
 
@@ -171,16 +171,16 @@ def accept_name(model_name, message: str) -> str | None:
 
 # ---------------------------------------------------------------- per message
 
-def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM) -> dict:
+def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM, rid: str = "") -> EngineOutput:
     t0 = time.perf_counter()
     lang = detect_language(message)
     leads = extract_leads(message, history)
     t1 = time.perf_counter()
     hits = retriever.search(message, k=TOP_K)
-    top = hits[0][1] if hits else 0.0
+    top = hits.top_score
     t2 = time.perf_counter()
-    calls = [{"step": "extract", "model": None, "input_tokens": 0, "output_tokens": 0, "latency_s": round(t1 - t0, 4), "billed": False},
-             {"step": "retrieve", "model": None, "input_tokens": 0, "output_tokens": 0, "latency_s": round(t2 - t1, 4), "billed": False}]
+    calls = [StepUsage(step="extract", latency_s=round(t1 - t0, 4), billed=False),
+             StepUsage(step="retrieve", latency_s=round(t2 - t1, 4), billed=False)]
     events = []
 
     if needs_no_model(message, leads, top):
@@ -188,13 +188,13 @@ def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM) ->
         events.append("skipped_model:no_question")
     else:
         out, usages = llm.generate(SYSTEM_PROMPT, build_user_prompt(message, history, hits, lang, leads))
-        calls += [u.model_dump() for u in usages]
+        calls += usages
         if out is None:
             reply, declined, answered = SAFE_REFUSAL[_template_key(lang)], True, False
             events.append("json_parse_failed_twice")
         else:
             reply, declined, answered = out.reply, out.declined, out.answered_from_kb
-            leads["name"] = leads["name"] or accept_name(out.name, message)
+            leads.name = leads.name or accept_name(out.name, message)
             if answered and top < LOW_SCORE:
                 events.append(f"low_retrieval_score_but_answered:{top}")
             bad = unsupported_numbers(reply, hits, leads)
@@ -202,23 +202,24 @@ def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM) ->
                 events.append(f"unsupported_numbers_replaced:{sorted(bad)}")
                 reply, declined, answered = SAFE_REFUSAL[_template_key(lang)], True, False
 
-    return {"reply": reply, "refused": declined, "answered_from_kb": answered, "lead_fields": leads,
-            "detected_language": lang, "retrieved_ids": [c.id for c, _ in hits],
-            "retrieved_context": [c.text for c, _ in hits], "top_score": top, "calls": calls,
-            "guardrail_events": events, "latency_s": round(time.perf_counter() - t0, 3),
-            "retries": sum(c.get("retries", 0) for c in calls)}
+    return EngineOutput(
+        id=rid, reply=reply, refused=declined, answered_from_kb=answered, lead_fields=leads,
+        detected_language=lang, retrieved_ids=[c.id for c in hits.chunks],
+        retrieved_context=[c.text for c in hits.chunks], top_score=top, calls=calls,
+        guardrail_events=events, latency_s=round(time.perf_counter() - t0, 3),
+        retries=sum(c.retries for c in calls))
 
 
 def run(records: list[dict], mock: bool) -> list[dict]:
+    """Harness entry point: EngineOutput rows serialised to plain dicts for JSONL."""
     retriever, llm = Retriever(), LLM(mock)
     rows = []
     for i, rec in enumerate(records, 1):
         try:
-            row = handle(rec["message"], list(rec.get("history") or []), retriever, llm)
-            row["error"] = None
+            out = handle(rec["message"], list(rec.get("history") or []), retriever, llm, rec["id"])
         except Exception as exc:
-            row = {"reply": "", "refused": None, "lead_fields": {}, "calls": [], "latency_s": None, "error": repr(exc)}
-        rows.append({"id": rec["id"], "engine": "engine", **row})
-        billed = sum(1 for c in row["calls"] if c.get("billed", True))
-        print(f"[{i}/{len(records)}] {rec['id']} calls={billed} {row.get('guardrail_events') or ''}" + (f" ERROR {row['error']}" if row["error"] else ""))
+            out = EngineOutput(id=rec["id"], error=repr(exc))
+        rows.append(out.model_dump())
+        billed = sum(1 for c in out.calls if c.billed)
+        print(f"[{i}/{len(records)}] {out.id} calls={billed} {out.guardrail_events or ''}" + (f" ERROR {out.error}" if out.error else ""))
     return rows

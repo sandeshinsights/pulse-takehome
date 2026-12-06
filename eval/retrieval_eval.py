@@ -27,7 +27,7 @@ def evaluate(retriever: Retriever, records: list[dict]) -> dict:
     for rec in records:
         if not rec["kb_doc_ids"]:
             continue
-        docs = [c.doc for c, _ in retriever.search(rec["message"], k=max(KS))]
+        docs = [c.doc for c in retriever.search(rec["message"], k=max(KS)).chunks]
         gold = set(rec["kb_doc_ids"])
         row = {f"hit@{k}": bool(gold & set(docs[:k])) for k in KS}
         row |= {f"recall@{k}": len(gold & set(docs[:k])) / len(gold) for k in KS}
@@ -43,8 +43,7 @@ def evaluate(retriever: Retriever, records: list[dict]) -> dict:
 def score_separation(retriever: Retriever, records: list[dict]) -> dict:
     by_label: dict[str, list[float]] = {}
     for rec in records:
-        hits = retriever.search(rec["message"], k=1)
-        by_label.setdefault(str(rec["kb_answerable"]), []).append(hits[0][1] if hits else 0.0)
+        by_label.setdefault(str(rec["kb_answerable"]), []).append(retriever.search(rec["message"], k=1).top_score)
     return {k: {"n": len(v), "min": min(v), "median": statistics.median(v), "max": max(v)} for k, v in sorted(by_label.items())}
 
 
