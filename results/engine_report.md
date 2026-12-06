@@ -1,6 +1,6 @@
 # Eval report: `engine`
 
-Outputs: `results/engine_outputs.jsonl` · models: gpt-4o-mini · n=60 · generated 2026-12-06 12:07
+Outputs: `results/engine_outputs.jsonl` · models: gpt-4o-mini · n=60 · generated 2026-12-06 12:15
 Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 
 ## Headline
@@ -16,19 +16,20 @@ Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 | 0 unsupported numbers, strict (KB context only) | 85.0% | 85.0% |
 |   strict, answered (non-refused) replies only | 83.7% | 83.7% |
 | 0 unsupported numbers, lenient (+ customer's words) | 91.7% | 91.7% |
-| LLM judge: all claims supported | 95.8% (n=24) | 95.8% (n=24) |
+| LLM judge: all claims supported | 95.8% (n=24; UNVALIDATED: no hand labels yet) | 95.8% (n=24; UNVALIDATED: no hand labels yet) |
 | script match | 100.0% | 100.0% |
 | latency mean / p95 | 1.43 s / 2.25 s | 1.43 s / 2.25 s |
 | provider calls per message | 0.90 | 0.90 |
 | tokens per message | 1189 | 1189 |
-| cost per message | $0.00021 | $0.00021 |
-| cost total | $0.01239 | $0.01239 |
+| cached share of input tokens | 1.7% | 1.7% |
+| cost per message | $0.00020 | $0.00020 |
+| cost total | $0.01230 | $0.01230 |
 | errors | 0 | 0 |
 
 ## Cost by step (with overrides; cost does not depend on labels)
 | Step | Calls | Calls/msg | Input tok | Output tok | USD | USD/msg |
 |---|---|---|---|---|---|---|
-| generate | 54 | 0.90 | 67588 | 3745 | $0.01239 | $0.00021 |
+| generate | 54 | 0.90 | 67588 | 3745 | $0.01230 | $0.00020 |
 | extract | 0 | 0.00 | 0 | 0 | $0.00000 | $0.00000 |
 | retrieve | 0 | 0.00 | 0 | 0 | $0.00000 | $0.00000 |
 
@@ -44,9 +45,9 @@ Structured refusal field vs phrase detector agreement: 90.0% (n=60).
 |---|---|---|---|---|---|---|---|---|---|
 | lang_mode=en | 20 | 100.0%/100.0% | 100.0%/100.0% | 75.0% | 6.7% | 85.0% | 100.0% | 0.95 | $0.00022 |
 | lang_mode=mixed | 5 | 100.0%/100.0% | 100.0%/100.0% | 100.0% | 0.0% | 80.0% | 100.0% | 0.80 | $0.00018 |
-| lang_mode=ne_deva | 20 | 100.0%/100.0% | 100.0%/100.0% | 50.0% | 0.0% | 95.0% | 100.0% | 0.90 | $0.00021 |
+| lang_mode=ne_deva | 20 | 100.0%/100.0% | 100.0%/100.0% | 50.0% | 0.0% | 95.0% | 100.0% | 0.90 | $0.00020 |
 | lang_mode=ne_latin | 15 | 100.0%/100.0% | 100.0%/100.0% | 100.0% | 0.0% | 73.3% | 100.0% | 0.87 | $0.00019 |
-| tag=ambiguous-number | 2 | n/a/n/a | n/a/n/a | 100.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00021 |
+| tag=ambiguous-number | 2 | n/a/n/a | n/a/n/a | 100.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00017 |
 | tag=devanagari-digits | 1 | 100.0%/100.0% | n/a/n/a | n/a | n/a | 0.0% | 100.0% | 0.00 | $0.00000 |
 | tag=echo-trap | 1 | n/a/n/a | n/a/n/a | n/a | n/a | 100.0% | 100.0% | 0.00 | $0.00000 |
 | tag=kb-gap | 8 | n/a/n/a | 100.0%/100.0% | 50.0% | n/a | 100.0% | 100.0% | 1.00 | $0.00023 |

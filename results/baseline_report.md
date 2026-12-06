@@ -1,6 +1,6 @@
 # Eval report: `baseline`
 
-Outputs: `results/baseline_outputs.jsonl` · models: gpt-4o · n=60 · generated 2026-12-06 11:35
+Outputs: `results/baseline_outputs.jsonl` · models: gpt-4o · n=60 · generated 2026-12-06 12:15
 Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 
 ## Headline
@@ -16,11 +16,12 @@ Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 | 0 unsupported numbers, strict (KB context only) | 91.7% | 91.7% |
 |   strict, answered (non-refused) replies only | 90.0% | 90.0% |
 | 0 unsupported numbers, lenient (+ customer's words) | 95.0% | 95.0% |
-| LLM judge: all claims supported | 80.0% (n=50) | 80.0% (n=50) |
+| LLM judge: all claims supported | 80.0% (n=50; UNVALIDATED: no hand labels yet) | 80.0% (n=50; UNVALIDATED: no hand labels yet) |
 | script match | 68.3% | 68.3% |
 | latency mean / p95 | 4.44 s / 7.06 s | 4.44 s / 7.06 s |
 | provider calls per message | 4.12 | 4.12 |
 | tokens per message | 1513 | 1513 |
+| cached share of input tokens | 0.0% | 0.0% |
 | cost per message | $0.00525 | $0.00525 |
 | cost total | $0.31523 | $0.31523 |
 | errors | 0 | 0 |

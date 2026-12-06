@@ -143,7 +143,20 @@ def judge_scores(pairs, judgements: dict) -> dict | None:
         return None
     verdicts = [judgements[rec["id"]]["supported"] for rec, _ in pairs
                 if rec["id"] in judgements and judgements[rec["id"]].get("supported") is not None]
-    return {"judged": len(verdicts), "all_claims_supported_rate": _ratio(sum(verdicts), len(verdicts))}
+    return {"judged": len(verdicts), "all_claims_supported_rate": _ratio(sum(verdicts), len(verdicts)),
+            "validation": judge_validation_status()}
+
+
+def judge_validation_status() -> str:
+    """Whether the judge's numbers can be trusted: agreement with hand labels, from eval/judge.py --validate."""
+    from eval.common import RESULTS
+    import json
+    path = RESULTS / "judge_validation.json"
+    if not path.exists():
+        return "UNVALIDATED: no hand labels yet"
+    v = json.loads(path.read_text(encoding="utf-8"))
+    verdict = "trusted" if v.get("trust_judge") else "NOT trusted (<85%)"
+    return f"agreement {v['agreement']:.0%}, kappa {v['cohen_kappa']:.2f} on {v['n']} hand labels: {verdict}"
 
 
 # ---------------------------------------------------------------- script
@@ -181,7 +194,7 @@ def latency_scores(pairs) -> dict:
 
 def cost_scores(pairs) -> dict:
     n = len(pairs) or 1
-    per_step = defaultdict(lambda: {"calls": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
+    per_step = defaultdict(lambda: {"calls": 0, "input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0, "usd": 0.0})
     unpriced = set()
     total_calls = 0
     for _, row in pairs:
@@ -190,9 +203,11 @@ def cost_scores(pairs) -> dict:
             billed = call.get("billed", True)
             step["calls"] += 1 if billed else 0
             total_calls += 1 if billed else 0
+            cached = call.get("cached_input_tokens", 0) or 0
             step["input_tokens"] += call["input_tokens"]
+            step["cached_input_tokens"] += cached
             step["output_tokens"] += call["output_tokens"]
-            usd = call_cost(call.get("model"), call["input_tokens"], call["output_tokens"])
+            usd = call_cost(call.get("model"), call["input_tokens"], call["output_tokens"], cached)
             if usd is None and billed:
                 unpriced.add(call.get("model"))
             step["usd"] += usd or 0.0
@@ -202,12 +217,15 @@ def cost_scores(pairs) -> dict:
         step["usd_per_message"] = round(step["usd"] / n, 7)
     total_usd = sum(s["usd"] for s in per_step.values())
     tokens = sum(s["input_tokens"] + s["output_tokens"] for s in per_step.values())
+    input_tokens = sum(s["input_tokens"] for s in per_step.values())
+    cached_tokens = sum(s["cached_input_tokens"] for s in per_step.values())
     return {
         "calls_total": total_calls,
         "calls_per_message": round(total_calls / n, 3),
         "calls_per_message_distribution": _distribution(pairs),
         "tokens_total": tokens,
         "tokens_per_message": round(tokens / n, 1),
+        "cached_input_share": _ratio(cached_tokens, input_tokens),
         "usd_total": round(total_usd, 6),
         "usd_per_message": round(total_usd / n, 7),
         "per_step": dict(per_step),

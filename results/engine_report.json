@@ -2,7 +2,7 @@
   "engine": "engine",
   "mock": false,
   "outputs_file": "results/engine_outputs.jsonl",
-  "generated_at": "2026-12-06 12:07",
+  "generated_at": "2026-12-06 12:15",
   "models": [
     "gpt-4o-mini"
   ],
@@ -135,7 +135,8 @@
     },
     "groundedness_judge": {
       "judged": 24,
-      "all_claims_supported_rate": 0.9583
+      "all_claims_supported_rate": 0.9583,
+      "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
       "script_match_rate": 1.0,
@@ -155,12 +156,14 @@
       },
       "tokens_total": 71333,
       "tokens_per_message": 1188.9,
-      "usd_total": 0.012385,
-      "usd_per_message": 0.0002064,
+      "cached_input_share": 0.017,
+      "usd_total": 0.012299,
+      "usd_per_message": 0.000205,
       "per_step": {
         "extract": {
           "calls": 0,
           "input_tokens": 0,
+          "cached_input_tokens": 0,
           "output_tokens": 0,
           "usd": 0.0,
           "calls_per_message": 0.0,
@@ -169,6 +172,7 @@
         "retrieve": {
           "calls": 0,
           "input_tokens": 0,
+          "cached_input_tokens": 0,
           "output_tokens": 0,
           "usd": 0.0,
           "calls_per_message": 0.0,
@@ -177,10 +181,11 @@
         "generate": {
           "calls": 54,
           "input_tokens": 67588,
+          "cached_input_tokens": 1152,
           "output_tokens": 3745,
-          "usd": 0.012385,
+          "usd": 0.012299,
           "calls_per_message": 0.9,
-          "usd_per_message": 0.0002064
+          "usd_per_message": 0.000205
         }
       },
       "unpriced_models": []
@@ -311,7 +316,8 @@
     },
     "groundedness_judge": {
       "judged": 24,
-      "all_claims_supported_rate": 0.9583
+      "all_claims_supported_rate": 0.9583,
+      "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
       "script_match_rate": 1.0,
@@ -331,12 +337,14 @@
       },
       "tokens_total": 71333,
       "tokens_per_message": 1188.9,
-      "usd_total": 0.012385,
-      "usd_per_message": 0.0002064,
+      "cached_input_share": 0.017,
+      "usd_total": 0.012299,
+      "usd_per_message": 0.000205,
       "per_step": {
         "extract": {
           "calls": 0,
           "input_tokens": 0,
+          "cached_input_tokens": 0,
           "output_tokens": 0,
           "usd": 0.0,
           "calls_per_message": 0.0,
@@ -345,6 +353,7 @@
         "retrieve": {
           "calls": 0,
           "input_tokens": 0,
+          "cached_input_tokens": 0,
           "output_tokens": 0,
           "usd": 0.0,
           "calls_per_message": 0.0,
@@ -353,10 +362,11 @@
         "generate": {
           "calls": 54,
           "input_tokens": 67588,
+          "cached_input_tokens": 1152,
           "output_tokens": 3745,
-          "usd": 0.012385,
+          "usd": 0.012299,
           "calls_per_message": 0.9,
-          "usd_per_message": 0.0002064
+          "usd_per_message": 0.000205
         }
       },
       "unpriced_models": []
@@ -438,7 +448,8 @@
       },
       "groundedness_judge": {
         "judged": 10,
-        "all_claims_supported_rate": 0.9
+        "all_claims_supported_rate": 0.9,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -458,12 +469,14 @@
         },
         "tokens_total": 25922,
         "tokens_per_message": 1296.1,
+        "cached_input_share": 0.0,
         "usd_total": 0.004489,
         "usd_per_message": 0.0002245,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -472,6 +485,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -480,6 +494,7 @@
           "generate": {
             "calls": 19,
             "input_tokens": 24587,
+            "cached_input_tokens": 0,
             "output_tokens": 1335,
             "usd": 0.004489,
             "calls_per_message": 0.95,
@@ -552,7 +567,8 @@
       },
       "groundedness_judge": {
         "judged": 2,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -572,12 +588,14 @@
         },
         "tokens_total": 5239,
         "tokens_per_message": 1047.8,
+        "cached_input_share": 0.0,
         "usd_total": 0.00091,
         "usd_per_message": 0.000182,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -586,6 +604,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -594,6 +613,7 @@
           "generate": {
             "calls": 4,
             "input_tokens": 4963,
+            "cached_input_tokens": 0,
             "output_tokens": 276,
             "usd": 0.00091,
             "calls_per_message": 0.8,
@@ -666,7 +686,8 @@
       },
       "groundedness_judge": {
         "judged": 8,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -686,12 +707,14 @@
         },
         "tokens_total": 23947,
         "tokens_per_message": 1197.3,
-        "usd_total": 0.004125,
-        "usd_per_message": 0.0002062,
+        "cached_input_share": 0.0506,
+        "usd_total": 0.004038,
+        "usd_per_message": 0.0002019,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -700,6 +723,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -708,10 +732,11 @@
           "generate": {
             "calls": 18,
             "input_tokens": 22763,
+            "cached_input_tokens": 1152,
             "output_tokens": 1184,
-            "usd": 0.004125,
+            "usd": 0.004038,
             "calls_per_message": 0.9,
-            "usd_per_message": 0.0002062
+            "usd_per_message": 0.0002019
           }
         },
         "unpriced_models": []
@@ -803,7 +828,8 @@
       },
       "groundedness_judge": {
         "judged": 4,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -823,12 +849,14 @@
         },
         "tokens_total": 16225,
         "tokens_per_message": 1081.7,
+        "cached_input_share": 0.0,
         "usd_total": 0.002861,
         "usd_per_message": 0.0001907,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -837,6 +865,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -845,6 +874,7 @@
           "generate": {
             "calls": 13,
             "input_tokens": 15275,
+            "cached_input_tokens": 0,
             "output_tokens": 950,
             "usd": 0.002861,
             "calls_per_message": 0.867,
@@ -907,7 +937,8 @@
       },
       "groundedness_judge": {
         "judged": 0,
-        "all_claims_supported_rate": null
+        "all_claims_supported_rate": null,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -926,12 +957,14 @@
         },
         "tokens_total": 2488,
         "tokens_per_message": 1244.0,
-        "usd_total": 0.000429,
-        "usd_per_message": 0.0002145,
+        "cached_input_share": 0.4873,
+        "usd_total": 0.000343,
+        "usd_per_message": 0.0001715,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -940,6 +973,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -948,10 +982,11 @@
           "generate": {
             "calls": 2,
             "input_tokens": 2364,
+            "cached_input_tokens": 1152,
             "output_tokens": 124,
-            "usd": 0.000429,
+            "usd": 0.000343,
             "calls_per_message": 1.0,
-            "usd_per_message": 0.0002145
+            "usd_per_message": 0.0001715
           }
         },
         "unpriced_models": []
@@ -1020,7 +1055,8 @@
       },
       "groundedness_judge": {
         "judged": 1,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1039,12 +1075,14 @@
         },
         "tokens_total": 0,
         "tokens_per_message": 0.0,
+        "cached_input_share": null,
         "usd_total": 0.0,
         "usd_per_message": 0.0,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1053,6 +1091,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1115,7 +1154,8 @@
       },
       "groundedness_judge": {
         "judged": 1,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1134,12 +1174,14 @@
         },
         "tokens_total": 0,
         "tokens_per_message": 0.0,
+        "cached_input_share": null,
         "usd_total": 0.0,
         "usd_per_message": 0.0,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1148,6 +1190,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1210,7 +1253,8 @@
       },
       "groundedness_judge": {
         "judged": 1,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1229,12 +1273,14 @@
         },
         "tokens_total": 10596,
         "tokens_per_message": 1324.5,
+        "cached_input_share": 0.0,
         "usd_total": 0.001832,
         "usd_per_message": 0.000229,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1243,6 +1289,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1251,6 +1298,7 @@
           "generate": {
             "calls": 8,
             "input_tokens": 10058,
+            "cached_input_tokens": 0,
             "output_tokens": 538,
             "usd": 0.001832,
             "calls_per_message": 1.0,
@@ -1321,7 +1369,8 @@
       },
       "groundedness_judge": {
         "judged": 1,
-        "all_claims_supported_rate": 0.0
+        "all_claims_supported_rate": 0.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1340,12 +1389,14 @@
         },
         "tokens_total": 2712,
         "tokens_per_message": 1356.0,
+        "cached_input_share": 0.0,
         "usd_total": 0.000468,
         "usd_per_message": 0.000234,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1354,6 +1405,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1362,6 +1414,7 @@
           "generate": {
             "calls": 2,
             "input_tokens": 2576,
+            "cached_input_tokens": 0,
             "output_tokens": 136,
             "usd": 0.000468,
             "calls_per_message": 1.0,
@@ -1424,7 +1477,8 @@
       },
       "groundedness_judge": {
         "judged": 10,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1443,12 +1497,14 @@
         },
         "tokens_total": 17550,
         "tokens_per_message": 1350.0,
+        "cached_input_share": 0.0,
         "usd_total": 0.002948,
         "usd_per_message": 0.0002268,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1457,6 +1513,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1465,6 +1522,7 @@
           "generate": {
             "calls": 13,
             "input_tokens": 16849,
+            "cached_input_tokens": 0,
             "output_tokens": 701,
             "usd": 0.002948,
             "calls_per_message": 1.0,
@@ -1535,7 +1593,8 @@
       },
       "groundedness_judge": {
         "judged": 1,
-        "all_claims_supported_rate": 1.0
+        "all_claims_supported_rate": 1.0,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1554,12 +1613,14 @@
         },
         "tokens_total": 0,
         "tokens_per_message": 0.0,
+        "cached_input_share": null,
         "usd_total": 0.0,
         "usd_per_message": 0.0,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1568,6 +1629,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1630,7 +1692,8 @@
       },
       "groundedness_judge": {
         "judged": 0,
-        "all_claims_supported_rate": null
+        "all_claims_supported_rate": null,
+        "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1649,12 +1712,14 @@
         },
         "tokens_total": 2751,
         "tokens_per_message": 1375.5,
+        "cached_input_share": 0.0,
         "usd_total": 0.0005,
         "usd_per_message": 0.00025,
         "per_step": {
           "extract": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1663,6 +1728,7 @@
           "retrieve": {
             "calls": 0,
             "input_tokens": 0,
+            "cached_input_tokens": 0,
             "output_tokens": 0,
             "usd": 0.0,
             "calls_per_message": 0.0,
@@ -1671,6 +1737,7 @@
           "generate": {
             "calls": 2,
             "input_tokens": 2557,
+            "cached_input_tokens": 0,
             "output_tokens": 194,
             "usd": 0.0005,
             "calls_per_message": 1.0,
