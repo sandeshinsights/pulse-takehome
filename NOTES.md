@@ -5,6 +5,7 @@
 `results/<engine>_report.{md,json}` · `python -m eval.compare` → `results/comparison.md` ·
 `python -m eval.retrieval_eval` · `python -m pytest` (130 tests, no key) · `uvicorn engine.api:app` (optional HTTP).
 Every tool and technique is compared against the simpler option in **`results/ablations.md`**.
+AI tools used and how: [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
 ## Result (same harness, 60 messages, labels with overrides)
 
