@@ -1,0 +1,269 @@
+{
+  "chunks": 75,
+  "no_expansion": {
+    "summary": {
+      "all": {
+        "n": 40,
+        "hit@1": 0.575,
+        "hit@3": 0.65,
+        "hit@5": 0.725,
+        "recall@1": 0.421,
+        "recall@3": 0.504,
+        "recall@5": 0.579
+      },
+      "en": {
+        "n": 15,
+        "hit@1": 0.733,
+        "hit@3": 0.867,
+        "hit@5": 1,
+        "recall@1": 0.622,
+        "recall@3": 0.778,
+        "recall@5": 0.878
+      },
+      "mixed": {
+        "n": 3,
+        "hit@1": 0.667,
+        "hit@3": 0.667,
+        "hit@5": 0.667,
+        "recall@1": 0.333,
+        "recall@3": 0.333,
+        "recall@5": 0.5
+      },
+      "ne_deva": {
+        "n": 12,
+        "hit@1": 0.333,
+        "hit@3": 0.417,
+        "hit@5": 0.417,
+        "recall@1": 0.167,
+        "recall@3": 0.208,
+        "recall@5": 0.208
+      },
+      "ne_latin": {
+        "n": 10,
+        "hit@1": 0.6,
+        "hit@3": 0.6,
+        "hit@5": 0.7,
+        "recall@1": 0.45,
+        "recall@3": 0.5,
+        "recall@5": 0.6
+      }
+    },
+    "misses_at_5": [
+      {
+        "id": "c025",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "19-amenities.md"
+        ],
+        "got": [
+          "05-mulya-suchi-ne.md",
+          "08-nishulka-parikshan-ne.md",
+          "05-mulya-suchi-ne.md",
+          "23-mahila-samaya-ne.md",
+          "05-mulya-suchi-ne.md"
+        ]
+      },
+      {
+        "id": "c027",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "13-payment-methods.md",
+          "14-bhuktani-ne.md"
+        ],
+        "got": []
+      },
+      {
+        "id": "c031",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "21-age-health-policy.md"
+        ],
+        "got": [
+          "08-nishulka-parikshan-ne.md",
+          "05-mulya-suchi-ne.md",
+          "17-rad-ra-firta-ne.md",
+          "12-vyaktigat-prashikshan-ne.md"
+        ]
+      },
+      {
+        "id": "c034",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "19-amenities.md"
+        ],
+        "got": []
+      },
+      {
+        "id": "c035",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "09-group-classes.md",
+          "10-class-schedule.md"
+        ],
+        "got": [
+          "23-mahila-samaya-ne.md",
+          "06-samaya-ne.md",
+          "05-mulya-suchi-ne.md",
+          "06-samaya-ne.md",
+          "06-samaya-ne.md"
+        ]
+      },
+      {
+        "id": "c038",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "09-group-classes.md"
+        ],
+        "got": [
+          "05-mulya-suchi-ne.md",
+          "05-mulya-suchi-ne.md",
+          "05-mulya-suchi-ne.md",
+          "05-mulya-suchi-ne.md",
+          "08-nishulka-parikshan-ne.md"
+        ]
+      },
+      {
+        "id": "c039",
+        "lang_mode": "ne_deva",
+        "gold": [
+          "21-age-health-policy.md"
+        ],
+        "got": [
+          "08-nishulka-parikshan-ne.md",
+          "05-mulya-suchi-ne.md",
+          "05-mulya-suchi-ne.md",
+          "05-mulya-suchi-ne.md",
+          "17-rad-ra-firta-ne.md"
+        ]
+      },
+      {
+        "id": "c042",
+        "lang_mode": "ne_latin",
+        "gold": [
+          "02-locations.md"
+        ],
+        "got": [
+          "04-membership-pricing.md",
+          "04-membership-pricing.md",
+          "04-membership-pricing.md",
+          "22-women-only-hours.md",
+          "21-age-health-policy.md"
+        ]
+      },
+      {
+        "id": "c044",
+        "lang_mode": "ne_latin",
+        "gold": [
+          "03-opening-hours.md",
+          "06-samaya-ne.md"
+        ],
+        "got": [
+          "02-locations.md",
+          "19-amenities.md",
+          "19-amenities.md",
+          "19-amenities.md",
+          "19-amenities.md"
+        ]
+      },
+      {
+        "id": "c051",
+        "lang_mode": "ne_latin",
+        "gold": [
+          "03-opening-hours.md",
+          "06-samaya-ne.md"
+        ],
+        "got": [
+          "02-locations.md",
+          "19-amenities.md",
+          "19-amenities.md",
+          "19-amenities.md",
+          "19-amenities.md"
+        ]
+      },
+      {
+        "id": "c059",
+        "lang_mode": "mixed",
+        "gold": [
+          "03-opening-hours.md"
+        ],
+        "got": [
+          "17-rad-ra-firta-ne.md",
+          "05-mulya-suchi-ne.md",
+          "08-nishulka-parikshan-ne.md",
+          "06-samaya-ne.md",
+          "06-samaya-ne.md"
+        ]
+      }
+    ]
+  },
+  "with_expansion": {
+    "summary": {
+      "all": {
+        "n": 40,
+        "hit@1": 0.9,
+        "hit@3": 1,
+        "hit@5": 1,
+        "recall@1": 0.683,
+        "recall@3": 0.829,
+        "recall@5": 0.854
+      },
+      "en": {
+        "n": 15,
+        "hit@1": 1,
+        "hit@3": 1,
+        "hit@5": 1,
+        "recall@1": 0.856,
+        "recall@3": 0.878,
+        "recall@5": 0.878
+      },
+      "mixed": {
+        "n": 3,
+        "hit@1": 1,
+        "hit@3": 1,
+        "hit@5": 1,
+        "recall@1": 0.667,
+        "recall@3": 0.667,
+        "recall@5": 0.667
+      },
+      "ne_deva": {
+        "n": 12,
+        "hit@1": 0.833,
+        "hit@3": 1,
+        "hit@5": 1,
+        "recall@1": 0.583,
+        "recall@3": 0.833,
+        "recall@5": 0.875
+      },
+      "ne_latin": {
+        "n": 10,
+        "hit@1": 0.8,
+        "hit@3": 1,
+        "hit@5": 1,
+        "recall@1": 0.55,
+        "recall@3": 0.8,
+        "recall@5": 0.85
+      }
+    },
+    "misses_at_5": []
+  },
+  "score_by_answerable": {
+    "False": {
+      "n": 14,
+      "min": 6.28,
+      "median": 11.5195,
+      "max": 28.079
+    },
+    "None": {
+      "n": 6,
+      "min": 3.441,
+      "median": 4.6905,
+      "max": 8.328
+    },
+    "True": {
+      "n": 40,
+      "min": 7.597,
+      "median": 17.0295,
+      "max": 46.771
+    }
+  }
+}
