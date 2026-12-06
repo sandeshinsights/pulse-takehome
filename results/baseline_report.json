@@ -2,7 +2,7 @@
   "engine": "baseline",
   "mock": false,
   "outputs_file": "results/baseline_outputs.jsonl",
-  "generated_at": "2026-12-06 09:34",
+  "generated_at": "2026-12-06 11:35",
   "models": [
     "gpt-4o"
   ],
@@ -106,7 +106,10 @@
         }
       ]
     },
-    "groundedness_judge": null,
+    "groundedness_judge": {
+      "judged": 50,
+      "all_claims_supported_rate": 0.8
+    },
     "script": {
       "script_match_rate": 0.6833,
       "failures": [
@@ -373,7 +376,10 @@
         }
       ]
     },
-    "groundedness_judge": null,
+    "groundedness_judge": {
+      "judged": 50,
+      "all_claims_supported_rate": 0.8
+    },
     "script": {
       "script_match_rate": 0.6833,
       "failures": [
@@ -621,7 +627,10 @@
           }
         ]
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 18,
+        "all_claims_supported_rate": 0.9444
+      },
       "script": {
         "script_match_rate": 1.0,
         "failures": []
@@ -752,7 +761,10 @@
           }
         ]
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 3,
+        "all_claims_supported_rate": 1.0
+      },
       "script": {
         "script_match_rate": 1.0,
         "failures": []
@@ -885,7 +897,10 @@
           }
         ]
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 15,
+        "all_claims_supported_rate": 0.6667
+      },
       "script": {
         "script_match_rate": 0.8,
         "failures": [
@@ -1031,7 +1046,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 14,
+        "all_claims_supported_rate": 0.7143
+      },
       "script": {
         "script_match_rate": 0.0,
         "failures": [
@@ -1232,7 +1250,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 1,
+        "all_claims_supported_rate": 1.0
+      },
       "script": {
         "script_match_rate": 1.0,
         "failures": []
@@ -1356,7 +1377,10 @@
         "zero_unsupported_rate_lenient_answered": null,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 0,
+        "all_claims_supported_rate": null
+      },
       "script": {
         "script_match_rate": 0.0,
         "failures": [
@@ -1478,7 +1502,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 1,
+        "all_claims_supported_rate": 1.0
+      },
       "script": {
         "script_match_rate": 0.0,
         "failures": [
@@ -1600,7 +1627,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 4,
+        "all_claims_supported_rate": 0.75
+      },
       "script": {
         "script_match_rate": 0.625,
         "failures": [
@@ -1756,7 +1786,10 @@
           }
         ]
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 2,
+        "all_claims_supported_rate": 0.5
+      },
       "script": {
         "script_match_rate": 1.0,
         "failures": []
@@ -1873,7 +1906,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 13,
+        "all_claims_supported_rate": 0.7692
+      },
       "script": {
         "script_match_rate": 0.6923,
         "failures": [
@@ -2020,7 +2056,10 @@
         "zero_unsupported_rate_lenient_answered": 1.0,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 1,
+        "all_claims_supported_rate": 1.0
+      },
       "script": {
         "script_match_rate": 0.0,
         "failures": [
@@ -2150,7 +2189,10 @@
         "zero_unsupported_rate_lenient_answered": null,
         "offenders_strict": []
       },
-      "groundedness_judge": null,
+      "groundedness_judge": {
+        "judged": 0,
+        "all_claims_supported_rate": null
+      },
       "script": {
         "script_match_rate": 1.0,
         "failures": []
