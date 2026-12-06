@@ -1,6 +1,6 @@
 # Eval report: `baseline`
 
-Outputs: `results/baseline_outputs.jsonl` · models: gpt-4o · n=60 · generated 2026-12-06 12:15
+Outputs: `results/baseline_outputs.jsonl` · models: gpt-4o · n=60 · generated 2026-12-06 13:04
 Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 
 ## Headline
@@ -16,7 +16,7 @@ Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 | 0 unsupported numbers, strict (KB context only) | 91.7% | 91.7% |
 |   strict, answered (non-refused) replies only | 90.0% | 90.0% |
 | 0 unsupported numbers, lenient (+ customer's words) | 95.0% | 95.0% |
-| LLM judge: all claims supported | 80.0% (n=50; UNVALIDATED: no hand labels yet) | 80.0% (n=50; UNVALIDATED: no hand labels yet) |
+| LLM judge: all claims supported | 80.0% (n=50; agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)) | 80.0% (n=50; agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)) |
 | script match | 68.3% | 68.3% |
 | latency mean / p95 | 4.44 s / 7.06 s | 4.44 s / 7.06 s |
 | provider calls per message | 4.12 | 4.12 |

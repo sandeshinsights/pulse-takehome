@@ -2,7 +2,7 @@
   "engine": "engine",
   "mock": false,
   "outputs_file": "results/engine_outputs.jsonl",
-  "generated_at": "2026-12-06 12:57",
+  "generated_at": "2026-12-06 13:04",
   "models": [
     "gpt-4.1-mini"
   ],
@@ -129,7 +129,7 @@
     "groundedness_judge": {
       "judged": 45,
       "all_claims_supported_rate": 0.9333,
-      "validation": "UNVALIDATED: no hand labels yet"
+      "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
     },
     "script": {
       "script_match_rate": 1.0,
@@ -303,7 +303,7 @@
     "groundedness_judge": {
       "judged": 45,
       "all_claims_supported_rate": 0.9333,
-      "validation": "UNVALIDATED: no hand labels yet"
+      "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
     },
     "script": {
       "script_match_rate": 1.0,
@@ -428,7 +428,7 @@
       "groundedness_judge": {
         "judged": 15,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -547,7 +547,7 @@
       "groundedness_judge": {
         "judged": 4,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -673,7 +673,7 @@
       "groundedness_judge": {
         "judged": 14,
         "all_claims_supported_rate": 0.8571,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -808,7 +808,7 @@
       "groundedness_judge": {
         "judged": 12,
         "all_claims_supported_rate": 0.9167,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -917,7 +917,7 @@
       "groundedness_judge": {
         "judged": 0,
         "all_claims_supported_rate": null,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1035,7 +1035,7 @@
       "groundedness_judge": {
         "judged": 1,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1134,7 +1134,7 @@
       "groundedness_judge": {
         "judged": 1,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1233,7 +1233,7 @@
       "groundedness_judge": {
         "judged": 0,
         "all_claims_supported_rate": null,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1356,7 +1356,7 @@
       "groundedness_judge": {
         "judged": 2,
         "all_claims_supported_rate": 0.5,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1464,7 +1464,7 @@
       "groundedness_judge": {
         "judged": 13,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1580,7 +1580,7 @@
       "groundedness_judge": {
         "judged": 1,
         "all_claims_supported_rate": 1.0,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,
@@ -1679,7 +1679,7 @@
       "groundedness_judge": {
         "judged": 0,
         "all_claims_supported_rate": null,
-        "validation": "UNVALIDATED: no hand labels yet"
+        "validation": "agreement 55%, kappa 0.15 on 20 gold labels (eval/judge_gold.jsonl, see labelled_by): NOT trusted (<85%)"
       },
       "script": {
         "script_match_rate": 1.0,

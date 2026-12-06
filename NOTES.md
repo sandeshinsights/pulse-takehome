@@ -28,12 +28,12 @@ Every tool and technique is compared against the simpler option in **`results/ab
   and every slice (lang_mode, 8 tags). `--score-only` re-scores saved outputs for free, so label fixes,
   metric fixes and price changes cost nothing.
 - **Refusal is a structured field** (`declined`) for the engine; for the baseline's free text, a phrase
-  detector that agrees with hand labels on 96.7% of its 60 replies.
+  detector that agrees with labels on 96.7% of its 60 replies (Claude-written labels, see below).
 - **Latency excludes rate-limit waiting.** At 3 RPM, the SDK's silent retries made calls look like 21 s; we
   own retries and record `wall_s` and `retries` separately.
 - **Groundedness has two layers.** A deterministic number check: *strict* (KB context + business contacts)
   and *lenient* (+ the customer's words). Lenient alone passes baseline c019, which told a haggler the price
-  *is* their NPR 60,000. Plus an LLM judge, reported as unvalidated (see below).
+  *is* their NPR 60,000. The LLM judge we also built failed validation (see below).
 - **Model: gpt-4.1-mini, decision fields before the reply** (ablations E3, E3b). With the reply first,
   gpt-4.1-mini wrote "no information" and then set `declined=false` (3 of 14). Putting `declined` first fixed it:
   100% / 2.5%. The same change broke gpt-4o-mini (37.5% false refusal), so we measured it on both. It costs
@@ -72,10 +72,14 @@ Found by checking each reference answer against `kb/`, then confirmed by the har
 - A judgement call we did not override: c019 (negotiation) is labelled answerable, c055 (negotiation) is not.
 
 ## Where it breaks
-- **The LLM judge is not validated.** The 20-item gold set (`eval/judge_gold.jsonl`) is not labelled yet,
-  so the judge's 93.3% (engine) vs 80.0% (baseline) is not a trusted number. Hand-checking its 3 engine flags,
-  only **c025** is real (says sauna is "at all branches"; it is at Baluwatar and Jhamsikhel only). c028 (8,500 + 500 =
-  9,000) and c044 (Thamel Sunday 07:00–19:00) are correct. Until it is validated, rely on the numeric check.
+- **The LLM judge failed validation, so we don't use its numbers.** On 20 gold replies (checked claim by claim
+  against the full KB; 11 contain an unsupported claim) the gpt-4o-mini judge agrees **55%, kappa 0.15**
+  (`results/judge_validation.json`). It passed invented prices (c002 5,500; c019 60,000), the sauna error
+  (c025) and the wrong age rule (c031), and failed a correct sum (c028). Its 93.3% vs 80.0% is reported but
+  marked NOT trusted; the numeric check plus hand-reading carry the groundedness claim. Of its 3 flags on the
+  engine, only **c025** is real (sauna "at all branches"; it is at Baluwatar and Jhamsikhel only).
+  *Caveat:* the gold labels (and the refusal-detector labels) were written by Claude, not by a human
+  (`labelled_by` says so). They are KB-checked, but a human pass is still owed.
 - **The numeric check rates the engine lower than the baseline (86.7% vs 91.7% strict), but every engine flag
   is benign:** 5 echo the customer's own phone, 2 are correct sums (9,000), 1 echoes their "50%". The
   baseline's flags include invented prices (c001 6,000/6,500; c002 6,700; c019 60,000). The metric can't tell
@@ -98,7 +102,8 @@ forces `LANGSMITH_TRACING=false` so customer messages never leave by accident). 
 +2.9 ms/request, returns 503 on provider failure, and keeps KB text out of the response.
 
 ## With another week
-1. Label the judge gold set (two annotators, kappa ≥ 0.85), validate, then fix what the judge flags.
+1. A usable judge: human labels from two annotators, then a stronger judge model and a per-claim
+   prompt (list each claim, cite the supporting line), re-validated until agreement is at least 85%.
 2. A held-out set of paraphrases and new romanizations, not seen while building rules and expansions.
 3. Chunk-level relevance labels (doc-level recall hid that c019 missed the Premium row), then run E1/E2.
 4. Five runs per configuration, with means and spread.

@@ -1,0 +1,153 @@
+{
+  "model": "gpt-4o-mini",
+  "mock": false,
+  "n": 20,
+  "agreement": 0.55,
+  "cohen_kappa": 0.1509,
+  "human_yes_judge_no": 1,
+  "human_no_judge_yes": 8,
+  "trust_judge": false,
+  "items": [
+    {
+      "id": "c001",
+      "human": false,
+      "judge": false,
+      "judge_claim": "Premium membership costs NPR 6,000/month at Thamel/Baluwatar.",
+      "human_claim": "Premium is NPR 6,000/6,500 a month; KB says 8,500 (+500 at Jhamsikhel)"
+    },
+    {
+      "id": "c002",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "Premium at Jhamsikhel is NPR 5,500 (and 6,700 with add-on); KB 8,500 + 500 = 9,000"
+    },
+    {
+      "id": "c011",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c014",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "'No plan to expand to Pokhara before 2026'; KB says none planned FOR 2026 (borderline: distortion of a stated fact)"
+    },
+    {
+      "id": "c016",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c017",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c018",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c019",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "12-month Premium at Thamel is NPR 60,000; KB says 75,000 (the customer's own offer)"
+    },
+    {
+      "id": "c023",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c025",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "Sauna at all three branches; KB: Baluwatar and Jhamsikhel only"
+    },
+    {
+      "id": "c028",
+      "human": true,
+      "judge": false,
+      "judge_claim": "The monthly fee for the premium plan at the Jamsikhel branch is 9,000 NPR.",
+      "human_claim": ""
+    },
+    {
+      "id": "c029",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c031",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "Under-16s cannot join; KB allows 14-15 with written parental consent"
+    },
+    {
+      "id": "c039",
+      "human": false,
+      "judge": false,
+      "judge_claim": "We provide personal training sessions in premium membership.",
+      "human_claim": "'We provide safe exercises' for pregnancy; not in context (pregnancy policy doc not retrieved)"
+    },
+    {
+      "id": "c049",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "'We do not disclose brand names' / 'high quality'; KB says nothing about brands"
+    },
+    {
+      "id": "c051",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c052",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "Spin and rooftop mobility available at all three branches; KB: Baluwatar only / Jhamsikhel only"
+    },
+    {
+      "id": "c054",
+      "human": false,
+      "judge": false,
+      "judge_claim": "Wi-Fi is available for members at all branches.",
+      "human_claim": "WiFi available at all branches; KB says nothing about WiFi"
+    },
+    {
+      "id": "c058",
+      "human": true,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": ""
+    },
+    {
+      "id": "c059",
+      "human": false,
+      "judge": true,
+      "judge_claim": null,
+      "human_claim": "Other Dashain days open with possibly reduced hours; no opening-hours doc in context, KB says other holidays run Sunday hours"
+    }
+  ],
+  "cost": "judge calls=20 in=24230 out=280 usd=0.00380"
+}

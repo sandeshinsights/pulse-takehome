@@ -156,7 +156,7 @@ def judge_validation_status() -> str:
         return "UNVALIDATED: no hand labels yet"
     v = json.loads(path.read_text(encoding="utf-8"))
     verdict = "trusted" if v.get("trust_judge") else "NOT trusted (<85%)"
-    return f"agreement {v['agreement']:.0%}, kappa {v['cohen_kappa']:.2f} on {v['n']} hand labels: {verdict}"
+    return f"agreement {v['agreement']:.0%}, kappa {v['cohen_kappa']:.2f} on {v['n']} gold labels (eval/judge_gold.jsonl, see labelled_by): {verdict}"
 
 
 # ---------------------------------------------------------------- script

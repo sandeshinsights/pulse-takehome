@@ -20,7 +20,7 @@ ROWS = [
     ("no-question: did not refuse", lambda m: _pct(m["refusal"]["no_question_did_not_refuse_rate"])),
     ("0 unsupported numbers (strict)", lambda m: _pct(m["groundedness_numeric"]["zero_unsupported_rate_strict"])),
     ("0 unsupported numbers (lenient)", lambda m: _pct(m["groundedness_numeric"]["zero_unsupported_rate_lenient"])),
-    ("LLM judge: all claims supported (unvalidated)", lambda m: _pct((m["groundedness_judge"] or {}).get("all_claims_supported_rate"))),
+    ("LLM judge: all claims supported (NOT trusted: 55% agreement with gold labels)", lambda m: _pct((m["groundedness_judge"] or {}).get("all_claims_supported_rate"))),
     ("script match", lambda m: _pct(m["script"]["script_match_rate"])),
     ("latency mean", lambda m: f"{_num(m['latency']['mean_s'])} s"),
     ("latency p95", lambda m: f"{_num(m['latency']['p95_s'])} s"),
