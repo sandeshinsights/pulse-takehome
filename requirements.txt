@@ -5,3 +5,9 @@ anthropic>=0.40.0
 
 # Nothing else is required to run baseline.py. Add whatever your solution needs
 # (retrieval, embeddings, test runner, etc.) and pin it here.
+
+# Engine (pinned; versions tested 2026-12-06)
+langchain==1.5.2
+langchain-core==1.9.1
+langchain-openai==1.8.7
+pydantic==2.14.4

@@ -4,7 +4,7 @@ Pipeline per message:
   1. detect language and extract leads             (rules, engine/extract.py)
   2. retrieve top-k chunks                         (BM25, engine/retrieve.py)
   3. lead-only / thanks message -> template reply   (0 calls)
-     otherwise one JSON-mode call to a small model  (1 call; retry once on bad JSON)
+     otherwise one structured-output call via engine/llm.py (1 call; retry once on bad JSON)
   4. guardrails in code: number post-check, name substring check, low-score logging
 
 Harness contract: run(records, mock) -> rows (see eval/harness.py).
@@ -12,15 +12,13 @@ Harness contract: run(records, mock) -> rows (see eval/harness.py).
 
 from __future__ import annotations
 
-import json
-import os
 import re
 import time
 
 from engine.extract import PROFILE, detect_language, extract_leads, reply_script_for
+from engine.llm import LLM
 from engine.retrieve import Retriever
 
-MODEL = os.environ.get("ENGINE_MODEL", "gpt-4o-mini")
 TOP_K = 5
 HISTORY_TURNS = 2
 # Lowest top-1 BM25 score among answerable questions is ~7.6, highest among
@@ -128,21 +126,6 @@ Return JSON with:
 - "name": the customer's name if they state it in their message, else null
 - "cited_chunks": ids of the chunks you used"""
 
-RESPONSE_SCHEMA = {
-    "type": "json_schema",
-    "json_schema": {"name": "reply", "strict": True, "schema": {
-        "type": "object", "additionalProperties": False,
-        "required": ["reply", "answered_from_kb", "declined", "name", "cited_chunks"],
-        "properties": {
-            "reply": {"type": "string"},
-            "answered_from_kb": {"type": "boolean"},
-            "declined": {"type": "boolean"},
-            "name": {"type": ["string", "null"]},
-            "cited_chunks": {"type": "array", "items": {"type": "string"}},
-        }}},
-}
-
-
 def build_user_prompt(message: str, history: list[dict], hits, lang: str, leads: dict) -> str:
     context = "\n\n".join(f"[{c.id}]\n{c.text}" for c, _ in hits) or "(nothing relevant found)"
     turns = "\n".join(f"{t['role']}: {t['text']}" for t in history[-HISTORY_TURNS:]) or "(none)"
@@ -186,56 +169,9 @@ def accept_name(model_name, message: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------- model call
-
-class Generator:
-    def __init__(self, mock: bool) -> None:
-        self.mock = mock
-        if not mock:
-            from openai import OpenAI
-            self._client = OpenAI(max_retries=0)
-
-    def call(self, system: str, user: str) -> tuple[str, dict]:
-        """Returns (raw text, call record). Rate-limit waits are excluded from latency."""
-        if self.mock:
-            raw = json.dumps({"reply": "[mock reply]", "answered_from_kb": True, "declined": False,
-                              "name": None, "cited_chunks": []})
-            return raw, {"input_tokens": (len(system) + len(user)) // 4, "output_tokens": 40,
-                         "latency_s": 0.0, "retries": 0}
-        retries = 0
-        while True:
-            t0 = time.perf_counter()
-            try:
-                resp = self._client.chat.completions.create(
-                    model=MODEL, temperature=0, max_tokens=400, response_format=RESPONSE_SCHEMA,
-                    messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
-                break
-            except Exception as exc:
-                if type(exc).__name__ not in ("RateLimitError", "APIConnectionError", "InternalServerError") or retries >= 6:
-                    raise
-                retries += 1
-                time.sleep(min(2 ** retries, 30))
-        return resp.choices[0].message.content or "", {
-            "input_tokens": resp.usage.prompt_tokens, "output_tokens": resp.usage.completion_tokens,
-            "latency_s": round(time.perf_counter() - t0, 3), "retries": retries}
-
-
-def generate(gen: Generator, user_prompt: str) -> tuple[dict | None, list[dict]]:
-    """One call; one retry if the JSON does not parse. Both count as billed calls."""
-    calls = []
-    for step in ("generate", "generate_retry"):
-        raw, record = gen.call(SYSTEM_PROMPT, user_prompt)
-        calls.append({"step": step, "model": "mock" if gen.mock else MODEL, **record})
-        try:
-            return json.loads(raw), calls
-        except json.JSONDecodeError:
-            continue
-    return None, calls
-
-
 # ---------------------------------------------------------------- per message
 
-def handle(message: str, history: list[dict], retriever: Retriever, gen: Generator) -> dict:
+def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM) -> dict:
     t0 = time.perf_counter()
     lang = detect_language(message)
     leads = extract_leads(message, history)
@@ -251,14 +187,14 @@ def handle(message: str, history: list[dict], retriever: Retriever, gen: Generat
         reply, declined, answered = acknowledgement(lang, leads), False, False
         events.append("skipped_model:no_question")
     else:
-        data, model_calls = generate(gen, build_user_prompt(message, history, hits, lang, leads))
-        calls += model_calls
-        if data is None:
+        out, usages = llm.generate(SYSTEM_PROMPT, build_user_prompt(message, history, hits, lang, leads))
+        calls += [u.model_dump() for u in usages]
+        if out is None:
             reply, declined, answered = SAFE_REFUSAL[_template_key(lang)], True, False
             events.append("json_parse_failed_twice")
         else:
-            reply, declined, answered = data["reply"], bool(data["declined"]), bool(data["answered_from_kb"])
-            leads["name"] = leads["name"] or accept_name(data.get("name"), message)
+            reply, declined, answered = out.reply, out.declined, out.answered_from_kb
+            leads["name"] = leads["name"] or accept_name(out.name, message)
             if answered and top < LOW_SCORE:
                 events.append(f"low_retrieval_score_but_answered:{top}")
             bad = unsupported_numbers(reply, hits, leads)
@@ -274,11 +210,11 @@ def handle(message: str, history: list[dict], retriever: Retriever, gen: Generat
 
 
 def run(records: list[dict], mock: bool) -> list[dict]:
-    retriever, gen = Retriever(), Generator(mock)
+    retriever, llm = Retriever(), LLM(mock)
     rows = []
     for i, rec in enumerate(records, 1):
         try:
-            row = handle(rec["message"], list(rec.get("history") or []), retriever, gen)
+            row = handle(rec["message"], list(rec.get("history") or []), retriever, llm)
             row["error"] = None
         except Exception as exc:
             row = {"reply": "", "refused": None, "lead_fields": {}, "calls": [], "latency_s": None, "error": repr(exc)}

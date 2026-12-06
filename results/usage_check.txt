@@ -1,0 +1,6 @@
+model: gpt-4o-mini
+id   | usage_metadata in/out/cached | provider raw in/out/cached | match
+c001 | (1182, 87, 0) | (1182, 87, 0) | True
+c021 | (1197, 101, 0) | (1197, 101, 0) | True
+c044 | (1137, 70, 0) | (1137, 70, 0) | True
+all match: True
