@@ -7,3 +7,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 *.egg-info/
+
+# Mock runs are for checking the pipeline shape, not deliverables
+results/*_mock*

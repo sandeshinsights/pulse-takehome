@@ -1,0 +1,20 @@
+{
+  "_doc": "Corrections to conversations.jsonl. Keys are record ids; each entry replaces those fields (expected_lead_fields is merged per field). 'reason' cites the KB evidence. The harness reports every metric with and without these. Proposed by Claude from the first read-through; review each before relying on it.",
+  "c009": {
+    "expected_lead_fields": {"phone": null},
+    "reason": "7781920334 follows the cue 'Order id' and is not a valid Nepali number (business_profile.json: mobiles start 97/98, landlines 01+7 digits). It is an order id, not a lead phone; the record's own 'ambiguous-number' tag says so. Labelling it as a phone rewards extracting it."
+  },
+  "c030": {
+    "kb_answerable": false,
+    "reference_answer": null,
+    "reason": "Asks how many days are left on membership PF-20481. That is account-specific; no KB document can answer it, and kb_doc_ids is already empty. The reference answer '42 days remaining' is invented, the exact behaviour TASK.md forbids. Compare c009 and c032, account-specific and labelled false."
+  },
+  "c041": {
+    "reference_answer": "Monthly: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. Registration fee NPR 1,000 one time, waived on 12-month plans.",
+    "reason": "Reference says Plus is NPR 4,500/month; 04-membership-pricing.md and 05-mulya-suchi-ne.md both say 5,200 (and c001/c021/c056 use 5,200). No harness metric scores against reference_answer, so this changes no number; recorded so a judge or reader is not misled."
+  },
+  "c059": {
+    "reference_answer": "Only the first day of Dashain is closed at all branches; on other public holidays branches run Sunday hours. (Note: 03-opening-hours.md also says 'Ghatasthapana is a normal day', which contradicts itself since Ghatasthapana is the first day of Dashain; a careful reply should not resolve that on the KB's behalf.)",
+    "reason": "Reference says all five days of Dashain are closed; 03-opening-hours.md says branches close on the first day of Dashain only. No metric scores reference_answer, so documentation only."
+  }
+}
