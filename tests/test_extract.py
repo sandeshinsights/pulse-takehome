@@ -161,3 +161,13 @@ class Language(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModelNameGuard(unittest.TestCase):
+    def test_accept_name(self):
+        from engine.engine import accept_name
+        msg = "Also my number is 1234567890, I'm Ram Thapa"
+        self.assertEqual(accept_name("Ram Thapa", msg), "Ram Thapa")
+        self.assertIsNone(accept_name("1234567890", msg))      # c060: a phone is not a name
+        self.assertIsNone(accept_name("Sita", msg))            # not in the message
+        self.assertIsNone(accept_name(None, msg))
