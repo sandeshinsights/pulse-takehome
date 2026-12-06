@@ -11,3 +11,5 @@ langchain==1.5.2
 langchain-core==1.9.1
 langchain-openai==1.8.7
 pydantic==2.14.4
+phonenumbers==9.0.45
+pytest==9.2.0

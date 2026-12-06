@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+import phonenumbers
+
 from engine.schemas import LeadFields
 
 PROFILE = json.loads((Path(__file__).resolve().parent.parent / "business_profile.json").read_text(encoding="utf-8"))
@@ -126,12 +128,20 @@ def _word_digit(tokens: list[str], i: int) -> bool:
 
 
 def normalise_phone(digits: str) -> str | None:
-    """Valid Nepali number in canonical form, else None (per business_profile.json)."""
+    """Valid Nepali number in canonical form, else None.
+
+    Two checks, both required:
+    * the tenant's rule (business_profile.json): 97/98 mobile or Kathmandu 01 landline.
+      It defines what counts as a lead here, and is stricter than the country plan:
+      phonenumbers accepts 961 (Smart Telecom) and other districts' landlines.
+    * Google's phonenumbers metadata for region NP: rejects ranges that are not
+      allocated, e.g. 973, 977-979, 983, 987, 989, which the 9[78] pattern accepts.
+    """
     if len(digits) == 13 and digits.startswith("977"):
         digits = digits[3:]
-    if re.fullmatch(r"9[78]\d{8}", digits) or re.fullmatch(r"01\d{7}", digits):
-        return digits
-    return None
+    if not (re.fullmatch(r"9[78]\d{8}", digits) or re.fullmatch(r"01\d{7}", digits)):
+        return None
+    return digits if phonenumbers.is_valid_number(phonenumbers.parse(digits, "NP")) else None
 
 
 def _candidates(groups: list[str]) -> list[str]:
