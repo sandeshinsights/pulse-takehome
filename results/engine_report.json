@@ -2,7 +2,7 @@
   "engine": "engine",
   "mock": false,
   "outputs_file": "results/engine_outputs.jsonl",
-  "generated_at": "2026-12-06 12:53",
+  "generated_at": "2026-12-06 12:57",
   "models": [
     "gpt-4.1-mini"
   ],
@@ -127,8 +127,8 @@
       ]
     },
     "groundedness_judge": {
-      "judged": 7,
-      "all_claims_supported_rate": 1.0,
+      "judged": 45,
+      "all_claims_supported_rate": 0.9333,
       "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
@@ -301,8 +301,8 @@
       ]
     },
     "groundedness_judge": {
-      "judged": 7,
-      "all_claims_supported_rate": 1.0,
+      "judged": 45,
+      "all_claims_supported_rate": 0.9333,
       "validation": "UNVALIDATED: no hand labels yet"
     },
     "script": {
@@ -426,7 +426,7 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 1,
+        "judged": 15,
         "all_claims_supported_rate": 1.0,
         "validation": "UNVALIDATED: no hand labels yet"
       },
@@ -545,7 +545,7 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 1,
+        "judged": 4,
         "all_claims_supported_rate": 1.0,
         "validation": "UNVALIDATED: no hand labels yet"
       },
@@ -671,8 +671,8 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 3,
-        "all_claims_supported_rate": 1.0,
+        "judged": 14,
+        "all_claims_supported_rate": 0.8571,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -806,8 +806,8 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 2,
-        "all_claims_supported_rate": 1.0,
+        "judged": 12,
+        "all_claims_supported_rate": 0.9167,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -1354,8 +1354,8 @@
         ]
       },
       "groundedness_judge": {
-        "judged": 0,
-        "all_claims_supported_rate": null,
+        "judged": 2,
+        "all_claims_supported_rate": 0.5,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {
@@ -1462,8 +1462,8 @@
         "offenders_strict": []
       },
       "groundedness_judge": {
-        "judged": 0,
-        "all_claims_supported_rate": null,
+        "judged": 13,
+        "all_claims_supported_rate": 1.0,
         "validation": "UNVALIDATED: no hand labels yet"
       },
       "script": {

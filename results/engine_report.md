@@ -1,6 +1,6 @@
 # Eval report: `engine`
 
-Outputs: `results/engine_outputs.jsonl` · models: gpt-4.1-mini · n=60 · generated 2026-12-06 12:53
+Outputs: `results/engine_outputs.jsonl` · models: gpt-4.1-mini · n=60 · generated 2026-12-06 12:57
 Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 
 ## Headline
@@ -16,7 +16,7 @@ Prices checked 2026-12-06 from https://developers.openai.com/api/docs/pricing.
 | 0 unsupported numbers, strict (KB context only) | 86.7% | 86.7% |
 |   strict, answered (non-refused) replies only | 84.4% | 84.4% |
 | 0 unsupported numbers, lenient (+ customer's words) | 93.3% | 93.3% |
-| LLM judge: all claims supported | 100.0% (n=7; UNVALIDATED: no hand labels yet) | 100.0% (n=7; UNVALIDATED: no hand labels yet) |
+| LLM judge: all claims supported | 93.3% (n=45; UNVALIDATED: no hand labels yet) | 93.3% (n=45; UNVALIDATED: no hand labels yet) |
 | script match | 100.0% | 100.0% |
 | latency mean / p95 | 1.28 s / 1.78 s | 1.28 s / 1.78 s |
 | provider calls per message | 0.90 | 0.90 |

@@ -16,7 +16,7 @@ Same harness, same 60 messages, labels with `eval/label_overrides.json` (origina
 | no-question: did not refuse | 66.7% | 100.0% |
 | 0 unsupported numbers (strict) | 91.7% | 86.7% |
 | 0 unsupported numbers (lenient) | 95.0% | 93.3% |
-| LLM judge: all claims supported (unvalidated) | 80.0% | 100.0% |
+| LLM judge: all claims supported (unvalidated) | 80.0% | 93.3% |
 | script match | 68.3% | 100.0% |
 | latency mean | 4.44 s | 1.28 s |
 | latency p95 | 7.06 s | 1.78 s |
