@@ -23,6 +23,7 @@ import time
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 from engine.schemas import BotOutput, StepUsage
+from engine.tracing import traced
 
 RETRYABLE = {"RateLimitError", "APIConnectionError", "APITimeoutError", "InternalServerError"}
 MOCK_JSON = BotOutput(reply="[mock reply]", answered_from_kb=True, declined=False,
@@ -72,6 +73,7 @@ class LLM:
                 retries += 1
                 time.sleep(min(2 ** retries, 30))
 
+    @traced("generate")
     def generate(self, system: str, user: str) -> tuple[BotOutput | None, list[StepUsage]]:
         messages = [SystemMessage(content=system), HumanMessage(content=user)]
         usages = []

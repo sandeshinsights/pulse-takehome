@@ -16,6 +16,7 @@ from pathlib import Path
 from rank_bm25 import BM25Okapi
 
 from engine.schemas import Chunk, RetrievalResult
+from engine.tracing import traced
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPANSIONS = {k: v for k, v in json.loads((Path(__file__).parent / "expansions.json").read_text(encoding="utf-8")).items()
@@ -109,6 +110,7 @@ class Retriever:
         self.use_expansion = use_expansion
         self.bm25 = BM25Okapi([tokenize(c.text) for c in self.chunks])
 
+    @traced("retrieve", run_type="retriever")
     def search(self, query: str, k: int = 5) -> RetrievalResult:
         tokens = tokenize(query)
         if self.use_expansion:

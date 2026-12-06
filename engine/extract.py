@@ -15,6 +15,7 @@ from pathlib import Path
 import phonenumbers
 
 from engine.schemas import LeadFields
+from engine.tracing import traced
 
 PROFILE = json.loads((Path(__file__).resolve().parent.parent / "business_profile.json").read_text(encoding="utf-8"))
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -264,6 +265,7 @@ def extract_name(message: str) -> str | None:
     return None
 
 
+@traced("extract")
 def extract_leads(message: str, history: list[dict] | None = None) -> LeadFields:
     return LeadFields(name=extract_name(message), phone=extract_phone(message, history),
                       preferred_branch=extract_branch(message))

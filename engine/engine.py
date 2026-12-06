@@ -19,6 +19,7 @@ from engine.extract import PROFILE, detect_language, extract_leads, reply_script
 from engine.llm import LLM
 from engine.retrieve import Retriever
 from engine.schemas import EngineOutput, LeadFields, RetrievalResult, StepUsage
+from engine.tracing import traced
 
 TOP_K = 5
 HISTORY_TURNS = 2
@@ -171,6 +172,7 @@ def accept_name(model_name, message: str) -> str | None:
 
 # ---------------------------------------------------------------- per message
 
+@traced("handle_message")
 def handle(message: str, history: list[dict], retriever: Retriever, llm: LLM, rid: str = "") -> EngineOutput:
     t0 = time.perf_counter()
     lang = detect_language(message)
