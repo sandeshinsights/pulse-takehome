@@ -1,6 +1,7 @@
 """The only module that talks to a model provider (via LangChain).
 
-    ENGINE_MODEL=gpt-4o-mini  ENGINE_PROVIDER=openai   (from .env; defaults shown)
+    ENGINE_MODEL=gpt-4.1-mini  ENGINE_PROVIDER=openai   (from .env; defaults shown;
+    gpt-4.1-mini chosen in results/ablations.md rows E3, E3b)
 
 * init_chat_model(...) at temperature 0, SDK retries off: we retry rate limits
   ourselves so latency excludes queueing time and retries are counted.
@@ -39,7 +40,7 @@ def _usage(raw: AIMessage | None) -> tuple[int, int, int]:
 class LLM:
     def __init__(self, mock: bool = False) -> None:
         self.mock = mock
-        self.model = "mock" if mock else os.environ.get("ENGINE_MODEL", "gpt-4o-mini")
+        self.model = "mock" if mock else os.environ.get("ENGINE_MODEL", "gpt-4.1-mini")
         if mock:
             from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
             canned = (AIMessage(content=MOCK_JSON, usage_metadata={"input_tokens": 1000, "output_tokens": 40, "total_tokens": 1040})

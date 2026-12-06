@@ -6,10 +6,15 @@ from pydantic import BaseModel, Field
 
 
 class BotOutput(BaseModel):
-    """What the single model call must return (enforced as a strict JSON schema)."""
-    reply: str = Field(description="Reply to the customer")
+    """What the single model call must return (enforced as a strict JSON schema).
+
+    Field order matters: the model generates properties in schema order, so the
+    decision (declined / answered_from_kb) comes BEFORE the reply text. With reply
+    first, gpt-4.1-mini wrote "no information" and then set declined=false on 3 of
+    14 unanswerable items (results/ablations.md, E3)."""
+    declined: bool = Field(description="Decide first: true if the context does not answer what they asked (you will say you don't know / can't help)")
     answered_from_kb: bool = Field(description="True if the reply's facts come from the context")
-    declined: bool = Field(description="True if the reply says you don't know / can't help with what they asked")
+    reply: str = Field(description="Reply to the customer, consistent with 'declined'")
     name: str | None = Field(description="Customer's name if stated in their message, else null")
     cited_chunks: list[str] = Field(description="Ids of the chunks you used")
 
