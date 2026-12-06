@@ -14,3 +14,8 @@ pydantic==2.14.4
 phonenumbers==9.0.45
 pytest==9.2.0
 rank-bm25==0.2.2
+
+# Optional service wrapper (engine/api.py)
+fastapi==0.165.2
+uvicorn==0.55.0
+httpx==0.29.0
